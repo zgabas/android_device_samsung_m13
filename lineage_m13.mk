@@ -31,7 +31,7 @@ PRODUCT_SHIPPING_API_LEVEL := 31
 PRODUCT_GMS_CLIENTID_BASE := android-samsung-ss
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="m13ub-user 14 UP1A.231005.007 M135MUBSCEYK1 release-keys" \
-    BuildFingerprint=samsung/m13ub/m13:14/UP1A.231005.007/M135MUBSCEYK1:user/release-keys \
+    BuildDesc="m13ub-user 14 UP1A.231005.007 M135MUBSEEZE2 release-keys" \
+    BuildFingerprint=samsung/m13ub/m13:14/UP1A.231005.007/M135MUBSEEZE2:user/release-keys \
     DeviceProduct=m13ub \
     SystemName=m13ub
