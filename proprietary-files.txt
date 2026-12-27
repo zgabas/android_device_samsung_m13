@@ -29,10 +29,10 @@ vendor/tee/00000000-0000-0000-0000-46494e474552
 # Sensorhub & Grip Sensor
 vendor/firmware/sensorhub/shub_nacho_m13.bin
 
-# Touchscreen Firmware (FocalTech FT820x/FT8720, Himax, Ilitek ILI9881x)
+# Touchscreen Firmware (Verified from SM-M135M dtbo.img)
 vendor/firmware/tsp_focaltech/ft8720_m13.bin
-vendor/firmware/tsp_himax/hx83112f_m13.bin
-vendor/firmware/tsp_ilitek/ili9881x_m13.bin
+vendor/firmware/tsp_himax/hx83112f_boe_m13_f13.bin
+vendor/firmware/tsp_ilitek/ili7807_m13_f13.hex
 
 # Wi-Fi / BT (Samsung SCSC MX140)
 vendor/etc/wifi/mx140_wlan_t.hcf
