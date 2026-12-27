@@ -1,0 +1,41 @@
+#
+# Copyright (C) 2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+LOCAL_PATH := device/samsung/m13
+
+# Inherit from the Exynos 850 (Linux 4.19) common tree
+$(call inherit-product, device/samsung/a21s-common/common.mk)
+
+# Inherit device-specific proprietary blobs (after running ./extract-files.py)
+$(call inherit-product-if-exists, vendor/samsung/m13/m13-vendor.mk)
+
+# Soong namespaces
+PRODUCT_SOONG_NAMESPACES += \
+    $(LOCAL_PATH)
+
+# Dalvik VM heap configuration (4GB RAM SM-M135M)
+$(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
+
+# Display density (1080x2408 FHD+, 450dpi)
+PRODUCT_AAPT_CONFIG := normal
+PRODUCT_AAPT_PREF_CONFIG := xxhdpi
+PRODUCT_AAPT_PREBUILT_DPI := xxxhdpi xxhdpi xhdpi hdpi
+
+# Init & Fstab (SM-M135M specific)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/init/fstab.exynos850:$(TARGET_COPY_OUT_RAMDISK)/fstab.exynos850 \
+    $(LOCAL_PATH)/configs/init/fstab.exynos850:$(TARGET_COPY_OUT_RECOVERY)/root/first_stage_ramdisk/fstab.exynos850 \
+    $(LOCAL_PATH)/configs/init/fstab.exynos850:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.exynos850 \
+    $(LOCAL_PATH)/configs/init/init.m13.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.m13.rc
+
+# Overlays (1080x2408 Infinity-V cutout, side FP, 5000mAh power profile)
+PRODUCT_PACKAGES += \
+    FrameworkResOverlayM13 \
+    SystemUIOverlayM13
+
+# Fingerprint (Goodix GW3X side-mounted sensor on power button)
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml

@@ -1,0 +1,41 @@
+## Proprietary files specific to Samsung Galaxy M13 (SM-M135M / m13ub)
+## Reference Stock ROM: M135MUBS4CWK1 (Android 13) / M135MUB* (Android 14)
+## Common Exynos 850 (s5e3830) blobs are inherited from vendor/samsung/a21s-common.
+##
+## Note: Stock SM-M135M ships 32-bit vendor libraries on a 64-bit kernel.
+## For 64-bit Custom ROMs, shared 64-bit Exynos 850 HAL blobs come from a21s-common,
+## while device-specific firmware, tuning, mixer, and calibration files below are
+## architecture-independent and can be extracted directly from SM-M135M Stock ROM.
+
+# Audio (Exynos ABOX + AUD3004X + Iron Device SMA1303 SmartPA)
+vendor/etc/mixer_paths.xml
+vendor/etc/audio_board_info.xml
+vendor/etc/SoundBoosterParam.txt
+vendor/firmware/AP_AUDIO_SLSI.bin
+vendor/firmware/APDV_AUDIO_SLSI.bin
+vendor/firmware/abox_tplg.bin
+vendor/firmware/abox_tplg.conf
+
+# Camera Tuning & Firmware (Verified from SM-M135M dtbo.img: S5KJN1, GC5035, GC02M1, GC08A3)
+vendor/firmware/setfile_s5kjn1.bin
+vendor/firmware/setfile_gc5035.bin
+vendor/firmware/setfile_gc02m1.bin
+vendor/firmware/setfile_gc08a3.bin
+vendor/firmware/dual_cal_wide_sub.bin
+
+# Fingerprint (Goodix GW3X TEEGRIS Trustlet)
+vendor/tee/00000000-0000-0000-0000-46494e474552
+
+# Sensorhub & Grip Sensor
+vendor/firmware/sensorhub/shub_nacho_m13.bin
+
+# Touchscreen Firmware (FocalTech FT820x/FT8720, Himax, Ilitek ILI9881x)
+vendor/firmware/tsp_focaltech/ft8720_m13.bin
+vendor/firmware/tsp_himax/hx83112f_m13.bin
+vendor/firmware/tsp_ilitek/ili9881x_m13.bin
+
+# Wi-Fi / BT (Samsung SCSC MX140)
+vendor/etc/wifi/mx140_wlan_t.hcf
+vendor/etc/wifi/mx140_wlan_t_sw.hcf
+vendor/etc/wifi/platform.txt
+vendor/etc/wifi/slsi_reg_database.bin

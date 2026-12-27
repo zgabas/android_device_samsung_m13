@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- 15W Fast Charge threshold (in microwatts) -->
+    <integer name="config_chargingFastThreshold">10800000</integer>
+    <bool name="doze_proximity_check_before_pulse">true</bool>
+</resources>

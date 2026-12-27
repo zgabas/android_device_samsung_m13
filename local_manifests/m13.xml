@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!--
+    Local Manifest for Samsung Galaxy M13 (SM-M135M / m13ub)
+    Platform: Samsung Exynos 850 (s5e3830 / universal3830, Linux 4.19)
+    Place this file in .repo/local_manifests/m13.xml
+  -->
+
+  <remote name="zgabas"
+          fetch="https://github.com/zgabas" />
+
+  <remote name="lineage-exynos850"
+          fetch="https://github.com/LineageOS"
+          revision="lineage-23.2" />
+
+  <remote name="muppets-exynos850"
+          fetch="https://github.com/TheMuppets"
+          revision="lineage-23.2" />
+
+  <remote name="physwizz"
+          fetch="https://github.com/physwizz" />
+
+  <!-- Device Tree (SM-M135M) -->
+  <project name="android_device_samsung_m13" path="device/samsung/m13" remote="zgabas" revision="main" />
+
+  <!-- Common Device Tree (Exynos 850 Linux 4.19) -->
+  <project name="android_device_samsung_a21s-common" path="device/samsung/a21s-common" remote="lineage-exynos850" />
+
+  <!-- Common Proprietary Vendor Blobs (64-bit Exynos 850 HALs) -->
+  <project name="proprietary_vendor_samsung_a21s-common" path="vendor/samsung/a21s-common" remote="muppets-exynos850" />
+
+  <!-- Kernel Source (SM-M135M Samsung OSS Linux 4.19) -->
+  <project name="m135m-T" path="kernel/samsung/m13" remote="physwizz" revision="main" clone-depth="1" />
+
+  <!-- Samsung SLSI HALs & Sepolicy -->
+  <project name="android_device_samsung_slsi_sepolicy" path="device/samsung_slsi/sepolicy" remote="lineage-exynos850" />
+  <project name="android_hardware_samsung" path="hardware/samsung" remote="lineage-exynos850" />
+  <project name="android_hardware_samsung_slsi_libbt" path="hardware/samsung_slsi/libbt" remote="lineage-exynos850" />
+  <project name="android_hardware_samsung_slsi_nfc" path="hardware/samsung_slsi/nfc" remote="lineage-exynos850" />
+  <project name="android_hardware_samsung_slsi_scsc_wifibt_wifi_hal" path="hardware/samsung_slsi/scsc_wifibt/wifi_hal" remote="lineage-exynos850" />
+  <project name="android_hardware_samsung_slsi_scsc_wifibt_wpa_supplicant_lib" path="hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib" remote="lineage-exynos850" />
+
+  <!-- Samsung SLSI-Linaro BSP (Exynos 850 / universal3830) -->
+  <project name="android_hardware_samsung_slsi-linaro_config" path="hardware/samsung_slsi-linaro/config" remote="lineage-exynos850" />
+  <project name="android_hardware_samsung_slsi-linaro_exynos" path="hardware/samsung_slsi-linaro/exynos" remote="lineage-exynos850" />
+  <project name="android_hardware_samsung_slsi-linaro_exynos5" path="hardware/samsung_slsi-linaro/exynos5" remote="lineage-exynos850" />
+  <project name="android_hardware_samsung_slsi-linaro_graphics" path="hardware/samsung_slsi-linaro/graphics" remote="lineage-exynos850" />
+  <project name="android_hardware_samsung_slsi-linaro_interfaces" path="hardware/samsung_slsi-linaro/interfaces" remote="lineage-exynos850" />
+  <project name="android_hardware_samsung_slsi-linaro_openmax" path="hardware/samsung_slsi-linaro/openmax" remote="lineage-exynos850" />
+
+</manifest>

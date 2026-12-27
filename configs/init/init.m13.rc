@@ -1,0 +1,34 @@
+#
+# Device-specific init script for Samsung Galaxy M13 (SM-M135M / m13ub)
+#
+
+on early-init
+    mkdir /mnt/vendor/efs 0771 radio system
+    mkdir /efs 0771 radio system
+
+on post-fs-data
+    # Goodix GW3X side-mounted fingerprint sensor
+    chown system system /dev/goodix_fp
+    chmod 0660 /dev/goodix_fp
+    mkdir /data/vendor/biometrics 0770 system system
+    mkdir /data/vendor/fpSnrTest 0770 system system
+
+on boot
+    # Touch screen (FocalTech / Himax / Ilitek) double-tap-to-wake and sec_tsp nodes
+    chown system radio /sys/class/sec/tsp/cmd
+    chmod 0660 /sys/class/sec/tsp/cmd
+
+    # Display backlight node (6.6" PLS LCD)
+    chown system system /sys/class/backlight/panel/brightness
+    chmod 0664 /sys/class/backlight/panel/brightness
+
+    # Fingerprint sysfs nodes
+    chown system radio /sys/class/fingerprint/fingerprint/type_check
+    chown system radio /sys/class/fingerprint/fingerprint/name
+    chown system radio /sys/class/fingerprint/fingerprint/vendor
+    chown system radio /sys/class/fingerprint/fingerprint/adm
+    chown system radio /sys/class/fingerprint/fingerprint/bfs_values
+    chown system radio /sys/class/fingerprint/fingerprint/position
+    chown system radio /sys/class/fingerprint/fingerprint/cbgecnt
+    chown system radio /sys/class/fingerprint/fingerprint/intcnt
+    chown system radio /sys/class/fingerprint/fingerprint/resetcnt
