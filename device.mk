@@ -24,11 +24,8 @@ PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 PRODUCT_AAPT_PREBUILT_DPI := xxxhdpi xxhdpi xhdpi hdpi
 
-# Init & Fstab (SM-M135M specific)
+# Init (SM-M135M specific; fstab.exynos850 is provided by a21s-common)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/init/fstab.exynos850:$(TARGET_COPY_OUT_RAMDISK)/fstab.exynos850 \
-    $(LOCAL_PATH)/configs/init/fstab.exynos850:$(TARGET_COPY_OUT_RECOVERY)/root/first_stage_ramdisk/fstab.exynos850 \
-    $(LOCAL_PATH)/configs/init/fstab.exynos850:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.exynos850 \
     $(LOCAL_PATH)/configs/init/init.m13.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.m13.rc
 
 # Overlays (1080x2408 Infinity-V cutout, side FP, 5000mAh power profile)
