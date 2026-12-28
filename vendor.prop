@@ -1,21 +1,11 @@
 #
 # Vendor properties for Samsung Galaxy M13 (SM-M135M / m13ub)
+# Note: ro.product.vendor.*, ro.soc.* and bluetooth.device.default_name are
+# provided by generate-common-build-props / a21s-common to avoid duplicate sysprops.
 #
-
-# Bluetooth
-bluetooth.device.default_name=Galaxy M13
 
 # Display (6.6" 1080x2408 PLS LCD)
 ro.sf.lcd_density=450
-
-# Device / Model identification
-ro.product.vendor.model=SM-M135M
-ro.product.vendor.name=m13ub
-ro.product.vendor.device=m13
-
-# SoC
-ro.soc.manufacturer=Samsung
-ro.soc.model=Exynos 850
 
 # Camera (S5KJN1 50MP + GC5035 5MP UW + GC02M1 2MP Depth + GC08A3 8MP Front)
 vendor.camera.aux.packagelist=org.lineageos.aperture,com.android.camera
@@ -23,5 +13,5 @@ vendor.camera.aux.packagelist=org.lineageos.aperture,com.android.camera
 # Fingerprint (Goodix GW3X side power-button sensor)
 ro.hardware.fingerprint=goodix
 
-# NFC (SM-M135M LATAM typically ships without NFC hardware; keep disabled by default)
+# Hardware SKU (SM-M135M LATAM)
 ro.boot.product.hardware.sku=m13ub

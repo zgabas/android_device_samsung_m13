@@ -1,3 +1,2 @@
-# Allow fingerprint HAL to access Goodix GW3X device node and sysfs
-allow hal_fingerprint_default fingerprint_device:chr_file rw_file_perms;
-allow hal_fingerprint_default sysfs:file r_file_perms;
+# Goodix GW3X fingerprint rules (fp_sensor_device & sysfs_fingerprint defined in samsung_slsi/sepolicy)
+allow hal_fingerprint_default fp_sensor_device:chr_file rw_file_perms;
