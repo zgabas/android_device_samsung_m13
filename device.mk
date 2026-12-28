@@ -36,3 +36,7 @@ PRODUCT_PACKAGES += \
 # Fingerprint (Goodix GW3X side-mounted sensor on power button)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
+
+# Kernel 4.19.198 stock SM-M135M does not backport 4.19.325 UFFD GC configs
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
