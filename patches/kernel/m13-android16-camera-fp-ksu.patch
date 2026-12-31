@@ -1,0 +1,1725 @@
+diff --git a/arch/arm64/configs/exynos850-m13nsxx_defconfig b/arch/arm64/configs/exynos850-m13nsxx_defconfig
+index d694a05ee..ebb3f7948 100755
+--- a/arch/arm64/configs/exynos850-m13nsxx_defconfig
++++ b/arch/arm64/configs/exynos850-m13nsxx_defconfig
+@@ -2190,7 +2190,6 @@ CONFIG_HVC_DRIVER=y
+ CONFIG_HW_RANDOM=y
+ # CONFIG_HW_RANDOM_TIMERIOMEM is not set
+ CONFIG_HW_RANDOM_EXYNOS_SWD=y
+-CONFIG_EXYRNG_FIPS_COMPLIANCE=y
+ # CONFIG_EXYRNG_FAIL_POLICY_DISABLE is not set
+ CONFIG_EXYRNG_FAIL_POLICY_RESET=y
+ CONFIG_EXYRNG_USE_CRYPTOMANAGER=y
+@@ -5044,7 +5043,6 @@ CONFIG_DRV_SAMSUNG=y
+ #
+ # Samsung TN BSP Options
+ #
+-CONFIG_SAMSUNG_PRODUCT_SHIP=y
+ CONFIG_ARGOS=y
+ CONFIG_ARGOS_CLUSTER_NUM=2
+ CONFIG_SEC_SYSUP=y
+@@ -5416,7 +5414,6 @@ CONFIG_QUOTACTL=y
+ CONFIG_FUSE_FS=y
+ # CONFIG_CUSE is not set
+ CONFIG_FUSE_SUPPORT_STLOG=y
+-CONFIG_OVERLAY_FS=y
+ # CONFIG_OVERLAY_FS_REDIRECT_DIR is not set
+ CONFIG_OVERLAY_FS_REDIRECT_ALWAYS_FOLLOW=y
+ # CONFIG_OVERLAY_FS_INDEX is not set
+@@ -5482,7 +5479,6 @@ CONFIG_KERNFS=y
+ CONFIG_SYSFS=y
+ CONFIG_TMPFS=y
+ CONFIG_TMPFS_POSIX_ACL=y
+-CONFIG_TMPFS_XATTR=y
+ # CONFIG_HUGETLBFS is not set
+ CONFIG_MEMFD_CREATE=y
+ CONFIG_ARCH_HAS_GIGANTIC_PAGE=y
+@@ -5610,7 +5606,6 @@ CONFIG_STATIC_USERMODEHELPER_PATH=""
+ CONFIG_SECURITY_SELINUX=y
+ # CONFIG_SECURITY_SELINUX_BOOTPARAM is not set
+ # CONFIG_SECURITY_SELINUX_DISABLE is not set
+-CONFIG_SECURITY_SELINUX_DEVELOP=y
+ CONFIG_SECURITY_SELINUX_AVC_STATS=y
+ CONFIG_SECURITY_SELINUX_CHECKREQPROT_VALUE=0
+ CONFIG_SECURITY_SELINUX_SIDTAB_HASH_BITS=9
+@@ -5644,17 +5639,13 @@ CONFIG_INIT_STACK_NONE=y
+ # CONFIG_INIT_STACK_ALL_ZERO is not set
+ # CONFIG_INIT_ON_ALLOC_DEFAULT_ON is not set
+ # CONFIG_INIT_ON_FREE_DEFAULT_ON is not set
+-CONFIG_SECURITY_DEFEX=y
+ # CONFIG_DEFEX_KERNEL_ONLY is not set
+-CONFIG_PROCA=y
+ # CONFIG_PROCA_GKI_10 is not set
+-CONFIG_PROCA_S_OS=y
+ CONFIG_GAF=y
+ # CONFIG_GAF_V3 is not set
+ # CONFIG_GAF_V4 is not set
+ # CONFIG_GAF_V5 is not set
+ CONFIG_GAF_V6=y
+-CONFIG_FIVE=y
+ # CONFIG_FIVE_GKI_10 is not set
+ # CONFIG_FIVE_GKI_20 is not set
+ # CONFIG_FIVE_DEBUG is not set
+@@ -5832,7 +5823,6 @@ CONFIG_CRYPTO_HW=y
+ # CONFIG_CRYPTO_DEV_CCREE is not set
+ # CONFIG_CRYPTO_DEV_HISI_SEC is not set
+ CONFIG_EXYNOS_FMP=y
+-CONFIG_EXYNOS_FMP_FIPS=y
+ # CONFIG_EXYNOS_FMP_ACVP_TEST is not set
+ # CONFIG_NODE_FOR_SELFTEST_FAIL is not set
+ CONFIG_PANIC_FOR_SELFTEST_FAIL=y
+@@ -6175,3 +6165,22 @@ CONFIG_DEBUG_SNAPSHOT=y
+ CONFIG_DEBUG_SNAPSHOT_USER_MODE=y
+ CONFIG_DEBUG_SNAPSHOT_MINIMIZED_MODE=y
+ CONFIG_DEBUG_SNAPSHOT_CALLSTACK=4
++
++# Clean custom ROM + KernelSU-Next overrides
++# CONFIG_SECURITY_DEFEX is not set
++# CONFIG_SECURITY_DEFEX_USER is not set
++# CONFIG_PROCA is not set
++# CONFIG_PROCA_S_OS is not set
++# CONFIG_PROCA_CERTIFICATES_XATTR is not set
++# CONFIG_FIVE is not set
++# CONFIG_EXYNOS_FMP_FIPS is not set
++# CONFIG_EXYRNG_FIPS_COMPLIANCE is not set
++# CONFIG_SECURITY_SELINUX_ALWAYS_ENFORCE is not set
++# CONFIG_SAMSUNG_PRODUCT_SHIP is not set
++CONFIG_SECURITY_SELINUX_DEVELOP=y
++CONFIG_KSU=y
++CONFIG_KSU_MANUAL_HOOK=y
++# CONFIG_KSU_KPROBES_HOOK is not set
++# CONFIG_KSU_SYSCALL_TABLE_HOOK is not set
++CONFIG_OVERLAY_FS=y
++CONFIG_TMPFS_XATTR=y
+diff --git a/arch/arm64/include/asm/unistd.h b/arch/arm64/include/asm/unistd.h
+index b4910b4e8..b40712acf 100644
+--- a/arch/arm64/include/asm/unistd.h
++++ b/arch/arm64/include/asm/unistd.h
+@@ -49,7 +49,7 @@
+ #define __ARM_NR_compat_set_tls		(__ARM_NR_COMPAT_BASE + 5)
+ #define __ARM_NR_COMPAT_END		(__ARM_NR_COMPAT_BASE + 0x800)
+ 
+-#define __NR_compat_syscalls		435
++#define __NR_compat_syscalls		442
+ #endif
+ 
+ #define __ARCH_WANT_SYS_CLONE
+diff --git a/arch/arm64/include/asm/unistd32.h b/arch/arm64/include/asm/unistd32.h
+index d27ae610c..5196e7934 100644
+--- a/arch/arm64/include/asm/unistd32.h
++++ b/arch/arm64/include/asm/unistd32.h
+@@ -823,6 +823,10 @@ __SYSCALL(__NR_rseq, sys_rseq)
+ __SYSCALL(__NR_pidfd_send_signal, sys_pidfd_send_signal)
+ #define __NR_pidfd_open 434
+ __SYSCALL(__NR_pidfd_open, sys_pidfd_open)
++#define __NR_close_range 436
++__SYSCALL(__NR_close_range, sys_close_range)
++#define __NR_epoll_pwait2 441
++__SYSCALL(__NR_epoll_pwait2, compat_sys_epoll_pwait2)
+ 
+ /*
+  * Please add new compat syscalls above this comment and update
+diff --git a/drivers/Kconfig b/drivers/Kconfig
+index 1be1b1bbc..262d7da38 100644
+--- a/drivers/Kconfig
++++ b/drivers/Kconfig
+@@ -266,4 +266,5 @@ source "drivers/sensorhub/sensorhub/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO N
+ source "drivers/sensorhub/vendor/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+ source "drivers/sensors/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+ source "drivers/usb/typec/sm/sm5714/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
++source "drivers/kernelsu/Kconfig"
+ endmenu
+diff --git a/drivers/Makefile b/drivers/Makefile
+index c40c806bc..ee9b08a05 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -231,3 +231,5 @@ obj-y += muic/sm/sm5714/ # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+ obj-y += sensorhub/ # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+ obj-y += sensors/ # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+ obj-y += usb/typec/sm/sm5714/ # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
++
++obj-$(CONFIG_KSU) += kernelsu/
+diff --git a/drivers/crypto/fmp/fmp.c b/drivers/crypto/fmp/fmp.c
+index cbe900ccc..a24979eec 100644
+--- a/drivers/crypto/fmp/fmp.c
++++ b/drivers/crypto/fmp/fmp.c
+@@ -781,7 +781,9 @@ void *exynos_fmp_init(struct platform_device *pdev)
+ #endif
+ 
+ 	fmp_dev = &pdev->dev;
++#ifdef CONFIG_EXYNOS_FMP_FIPS
+ 	fmp->fips_run = 0;
++#endif
+ 	dev_info(fmp->dev, "Exynos FMP driver is initialized\n");
+ 	return fmp;
+ 
+diff --git a/drivers/input/input.c b/drivers/input/input.c
+index f96c40aed..58c4b1bd9 100644
+--- a/drivers/input/input.c
++++ b/drivers/input/input.c
+@@ -367,11 +367,21 @@ static int input_get_disposition(struct input_dev *dev,
+ 	return disposition;
+ }
+ 
++#ifdef CONFIG_KSU_MANUAL_HOOK
++extern bool ksu_input_hook __read_mostly;
++extern int ksu_handle_input_handle_event(unsigned int *type, unsigned int *code,
++					 int *value);
++#endif
+ static void input_handle_event(struct input_dev *dev,
+ 			       unsigned int type, unsigned int code, int value)
+ {
+ 	int disposition = input_get_disposition(dev, type, code, &value);
+ 
++#ifdef CONFIG_KSU_MANUAL_HOOK
++	if (unlikely(ksu_input_hook))
++		ksu_handle_input_handle_event(&type, &code, &value);
++#endif
++
+ 	if (disposition != INPUT_IGNORE_EVENT && type != EV_SYN)
+ 		add_input_randomness(type, code, value);
+ 
+diff --git a/drivers/media/platform/exynos/camera/hardware/is-hw-3aa.c b/drivers/media/platform/exynos/camera/hardware/is-hw-3aa.c
+index 3d88b8f40..dea6aa592 100644
+--- a/drivers/media/platform/exynos/camera/hardware/is-hw-3aa.c
++++ b/drivers/media/platform/exynos/camera/hardware/is-hw-3aa.c
+@@ -1071,6 +1071,11 @@ static int is_hw_3aa_apply_setfile(struct is_hw_ip *hw_ip, u32 scenario,
+ 
+ 		msinfo_hw("load cal data, position: %d, addr: 0x%lx\n", instance, hw_ip,
+ 				sensor_position, cal_addr);
++		if (sensor_position == 0 || sensor_position == 2 || sensor_position == 4) {
++			/* Skip unconverted Samsung Standard V801 EEPROM cal for S5KJN1 so DDK keeps valid setfile_jn1 LSI GRAS/LSC tables */
++			msinfo_hw("skipping unconverted V801 cal_data for position 0\n", instance, hw_ip);
++			return 0;
++		}
+ 		ret = is_lib_isp_load_cal_data(&hw_3aa->lib[instance], instance, cal_addr);
+ 		ret = is_lib_isp_get_cal_data(&hw_3aa->lib[instance], instance,
+ 				&hw_ip->hardware->cal_info[sensor_position], CAL_TYPE_LSC_UVSP);
+diff --git a/drivers/media/platform/exynos/camera/interface/is-interface-library.c b/drivers/media/platform/exynos/camera/interface/is-interface-library.c
+index d580339e5..0762d0fb4 100644
+--- a/drivers/media/platform/exynos/camera/interface/is-interface-library.c
++++ b/drivers/media/platform/exynos/camera/interface/is-interface-library.c
+@@ -66,6 +66,7 @@ int is_log_write(const char *str, ...)
+ 	size += vscnprintf(lib->string + size,
+ 			  sizeof(lib->string) - size, str, args);
+ 	va_end(args);
++	if (strstr(lib->string, "ERROR") || strstr(lib->string, ":-E]") || strstr(lib->string, "fail") || strstr(lib->string, "ASSERT") || strstr(lib->string, "[SDK") || strstr(lib->string, "GRAS") || strstr(lib->string, "Validate")) pr_err("[@][DDK] %s", lib->string);
+ 
+ 	t = local_clock();
+ 	usec = do_div(t, NSEC_PER_SEC) / NSEC_PER_USEC;
+@@ -939,7 +940,7 @@ int is_lib_logdump(void)
+ 
+ void is_assert(void)
+ {
+-	is_debug_s2d(false, "DDK/RTA ASSERT");
++	pr_err("[@][LIB] DDK/RTA ASSERT (non-fatal)\n"); dump_stack();
+ }
+ 
+ /*
+@@ -2488,14 +2489,7 @@ int is_memory_attribute_rox(struct is_memory_attribute *attribute)
+ 		return -EINVAL;
+ 	}
+ 
+-	ret = is_memory_attribute_change(attribute->vaddr,
+-			attribute->numpages,
+-			__pgprot(PTE_RDONLY),
+-			__pgprot(PTE_WRITE));
+-	if (ret) {
+-		err_lib("memory attribute change fail [PTE_WRITE -> PTE_RDONLY]\n");
+-		return ret;
+-	}
++	/* Keep DDK/VRA/RTA pages writable (RWX) */
+ 
+ 	ret = is_memory_attribute_change(attribute->vaddr,
+ 			attribute->numpages,
+diff --git a/drivers/media/platform/exynos/camera/is-debug.c b/drivers/media/platform/exynos/camera/is-debug.c
+index 4e3bebf76..1d5b8760c 100644
+--- a/drivers/media/platform/exynos/camera/is-debug.c
++++ b/drivers/media/platform/exynos/camera/is-debug.c
+@@ -1091,15 +1091,6 @@ void is_debug_s2d(bool en_s2d, const char *fmt, ...)
+ 	vsnprintf(buf, sizeof(buf), fmt, args);
+ 	va_end(args);
+ 
+-	if (en_s2d || debug_s2d) {
+-#ifdef CONFIG_S3C2410_WATCHDOG
+-		err("[DBG] S2D!!!", buf);
+-		dump_stack();
+-		s3c2410wdt_set_emergency_reset(100, 0);
+-#else
+-		panic("S2D is not enabled.", buf);
+-#endif
+-	} else {
+-		panic(buf);
+-	}
++	err("[DBG] non-fatal s2d(%d): %s\n", en_s2d, buf);
++	dump_stack();
+ }
+diff --git a/drivers/media/platform/exynos/camera/is-device-ischain.c b/drivers/media/platform/exynos/camera/is-device-ischain.c
+index 9077ddb2d..2fe606363 100644
+--- a/drivers/media/platform/exynos/camera/is-device-ischain.c
++++ b/drivers/media/platform/exynos/camera/is-device-ischain.c
+@@ -3436,7 +3436,7 @@ int is_ischain_paf_close(struct is_device_ischain *device,
+ 		set_bit(IS_GROUP_REQUEST_FSTOP, &group->state);
+ 		if (test_bit(IS_HAL_DEBUG_SUDDEN_DEAD_DETECT, &sysfs_debug.hal_debug_mode)) {
+ 			msleep(sysfs_debug.hal_debug_delay);
+-			panic("HAL sudden group close #1");
++			err("HAL sudden group close #1 suppressed");
+ 		}
+ 	}
+ 
+@@ -3447,7 +3447,7 @@ int is_ischain_paf_close(struct is_device_ischain *device,
+ 		set_bit(IS_GROUP_REQUEST_FSTOP, &group->state);
+ 		if (test_bit(IS_HAL_DEBUG_SUDDEN_DEAD_DETECT, &sysfs_debug.hal_debug_mode)) {
+ 			msleep(sysfs_debug.hal_debug_delay);
+-			panic("HAL sudden group close #2");
++			err("HAL sudden group close #2 suppressed");
+ 		}
+ 	}
+ 
+@@ -3714,7 +3714,7 @@ int is_ischain_3aa_close(struct is_device_ischain *device,
+ 		set_bit(IS_GROUP_REQUEST_FSTOP, &group->state);
+ 		if (test_bit(IS_HAL_DEBUG_SUDDEN_DEAD_DETECT, &sysfs_debug.hal_debug_mode)) {
+ 			msleep(sysfs_debug.hal_debug_delay);
+-			panic("HAL sudden group close #1");
++			err("HAL sudden group close #1 suppressed");
+ 		}
+ 	}
+ 
+@@ -3725,7 +3725,7 @@ int is_ischain_3aa_close(struct is_device_ischain *device,
+ 		set_bit(IS_GROUP_REQUEST_FSTOP, &group->state);
+ 		if (test_bit(IS_HAL_DEBUG_SUDDEN_DEAD_DETECT, &sysfs_debug.hal_debug_mode)) {
+ 			msleep(sysfs_debug.hal_debug_delay);
+-			panic("HAL sudden group close #2");
++			err("HAL sudden group close #2 suppressed");
+ 		}
+ 	}
+ 
+@@ -3992,7 +3992,7 @@ int is_ischain_isp_close(struct is_device_ischain *device,
+ 		set_bit(IS_GROUP_REQUEST_FSTOP, &group->state);
+ 		if (test_bit(IS_HAL_DEBUG_SUDDEN_DEAD_DETECT, &sysfs_debug.hal_debug_mode)) {
+ 			msleep(sysfs_debug.hal_debug_delay);
+-			panic("HAL sudden group close #1");
++			err("HAL sudden group close #1 suppressed");
+ 		}
+ 	}
+ 
+@@ -4003,7 +4003,7 @@ int is_ischain_isp_close(struct is_device_ischain *device,
+ 		set_bit(IS_GROUP_REQUEST_FSTOP, &group->state);
+ 		if (test_bit(IS_HAL_DEBUG_SUDDEN_DEAD_DETECT, &sysfs_debug.hal_debug_mode)) {
+ 			msleep(sysfs_debug.hal_debug_delay);
+-			panic("HAL sudden group close #2");
++			err("HAL sudden group close #2 suppressed");
+ 		}
+ 	}
+ 
+@@ -4272,7 +4272,7 @@ int is_ischain_mcs_close(struct is_device_ischain *device,
+ 		set_bit(IS_GROUP_REQUEST_FSTOP, &group->state);
+ 		if (test_bit(IS_HAL_DEBUG_SUDDEN_DEAD_DETECT, &sysfs_debug.hal_debug_mode)) {
+ 			msleep(sysfs_debug.hal_debug_delay);
+-			panic("HAL sudden group close #1");
++			err("HAL sudden group close #1 suppressed");
+ 		}
+ 	}
+ 
+@@ -4283,7 +4283,7 @@ int is_ischain_mcs_close(struct is_device_ischain *device,
+ 		set_bit(IS_GROUP_REQUEST_FSTOP, &group->state);
+ 		if (test_bit(IS_HAL_DEBUG_SUDDEN_DEAD_DETECT, &sysfs_debug.hal_debug_mode)) {
+ 			msleep(sysfs_debug.hal_debug_delay);
+-			panic("HAL sudden group close #2");
++			err("HAL sudden group close #2 suppressed");
+ 		}
+ 	}
+ 
+@@ -4546,7 +4546,7 @@ int is_ischain_vra_close(struct is_device_ischain *device,
+ 		set_bit(IS_GROUP_REQUEST_FSTOP, &group->state);
+ 		if (test_bit(IS_HAL_DEBUG_SUDDEN_DEAD_DETECT, &sysfs_debug.hal_debug_mode)) {
+ 			msleep(sysfs_debug.hal_debug_delay);
+-			panic("HAL sudden group close #1");
++			err("HAL sudden group close #1 suppressed");
+ 		}
+ 	}
+ 
+@@ -4557,7 +4557,7 @@ int is_ischain_vra_close(struct is_device_ischain *device,
+ 		set_bit(IS_GROUP_REQUEST_FSTOP, &group->state);
+ 		if (test_bit(IS_HAL_DEBUG_SUDDEN_DEAD_DETECT, &sysfs_debug.hal_debug_mode)) {
+ 			msleep(sysfs_debug.hal_debug_delay);
+-			panic("HAL sudden group close #2");
++			err("HAL sudden group close #2 suppressed");
+ 		}
+ 	}
+ 
+@@ -4824,7 +4824,7 @@ int is_ischain_clh_close(struct is_device_ischain *device,
+ 		set_bit(IS_GROUP_REQUEST_FSTOP, &group->state);
+ 		if (test_bit(IS_HAL_DEBUG_SUDDEN_DEAD_DETECT, &sysfs_debug.hal_debug_mode)) {
+ 			msleep(sysfs_debug.hal_debug_delay);
+-			panic("HAL sudden group close #1");
++			err("HAL sudden group close #1 suppressed");
+ 		}
+ 	}
+ 
+@@ -4835,7 +4835,7 @@ int is_ischain_clh_close(struct is_device_ischain *device,
+ 		set_bit(IS_GROUP_REQUEST_FSTOP, &group->state);
+ 		if (test_bit(IS_HAL_DEBUG_SUDDEN_DEAD_DETECT, &sysfs_debug.hal_debug_mode)) {
+ 			msleep(sysfs_debug.hal_debug_delay);
+-			panic("HAL sudden group close #2");
++			err("HAL sudden group close #2 suppressed");
+ 		}
+ 	}
+ 
+diff --git a/drivers/media/platform/exynos/camera/is-groupmgr.c b/drivers/media/platform/exynos/camera/is-groupmgr.c
+index 80dac48df..becff1c05 100644
+--- a/drivers/media/platform/exynos/camera/is-groupmgr.c
++++ b/drivers/media/platform/exynos/camera/is-groupmgr.c
+@@ -2530,7 +2530,7 @@ int is_group_buffer_queue(struct is_groupmgr *groupmgr,
+ 				frame_manager_print_queues(framemgr);
+ 				if (test_bit(IS_HAL_DEBUG_PILE_REQ_BUF, &sysfs_debug.hal_debug_mode)) {
+ 					mdelay(sysfs_debug.hal_debug_delay);
+-					panic("HAL panic for request bufs");
++					err("HAL panic for request bufs suppressed");
+ 				}
+ 		}
+ 
+@@ -3392,7 +3392,7 @@ int is_group_done(struct is_groupmgr *groupmgr,
+ 		is_hw_logdump(device->interface);
+ 		if (test_bit(IS_HAL_DEBUG_NDONE_REPROCESSING, &sysfs_debug.hal_debug_mode)) {
+ 			mdelay(sysfs_debug.hal_debug_delay);
+-			panic("HAL panic for NDONE reprocessing");
++			err("HAL panic for NDONE reprocessing suppressed");
+ 		}
+ 	}
+ 
+diff --git a/drivers/media/platform/exynos/camera/is-video.c b/drivers/media/platform/exynos/camera/is-video.c
+index 3c9e5172e..ea0fe6106 100644
+--- a/drivers/media/platform/exynos/camera/is-video.c
++++ b/drivers/media/platform/exynos/camera/is-video.c
+@@ -1875,7 +1875,7 @@ int is_video_dqbuf(struct is_video_ctx *vctx,
+ 		if (test_bit(IS_HAL_DEBUG_SUDDEN_DEAD_DETECT, &sysfs_debug.hal_debug_mode) &&
+ 				ret == -ERESTARTSYS) {
+ 			msleep(sysfs_debug.hal_debug_delay);
+-			panic("HAL dead");
++			mverr("HAL dead (non-fatal)", vctx, video);
+ 		}
+ 		goto p_err;
+ 	}
+@@ -2184,7 +2184,7 @@ int is_video_s_ctrl(struct file *file,
+ 		is_resource_dump();
+ 
+ 		if (ctrl->value)
+-			panic("intentional panic from camera HAL");
++			mverr("intentional panic from camera HAL suppressed", vctx, video);
+ 		break;
+ 	case V4L2_CID_IS_DVFS_CLUSTER0:
+ 	case V4L2_CID_IS_DVFS_CLUSTER1:
+diff --git a/drivers/media/platform/exynos/camera/sensor/module_framework/modules/is-device-module-base.c b/drivers/media/platform/exynos/camera/sensor/module_framework/modules/is-device-module-base.c
+index 8b9dd08e0..338cf39f0 100644
+--- a/drivers/media/platform/exynos/camera/sensor/module_framework/modules/is-device-module-base.c
++++ b/drivers/media/platform/exynos/camera/sensor/module_framework/modules/is-device-module-base.c
+@@ -976,7 +976,7 @@ int sensor_module_s_ext_ctrls(struct v4l2_subdev *subdev, struct v4l2_ext_contro
+ 			int cal_size = 0;
+ 
+ 			ret = is_get_dual_cal_buf(device->position, &dual_cal, &cal_size);
+-			if (ret == 0) {
++			if (ret == 0 && dual_cal && cal_size > 0) {
+ 				info("dual cal[%d] : ver[%d]", device->position, *((s32 *)dual_cal));
+ 				ret = copy_to_user(ext_ctrl->ptr, dual_cal, cal_size);
+ 				if (ret) {
+diff --git a/drivers/media/platform/exynos/camera/vendor/mcd_v2/is-sec-define.c b/drivers/media/platform/exynos/camera/vendor/mcd_v2/is-sec-define.c
+index 523f24916..5fd9657f8 100644
+--- a/drivers/media/platform/exynos/camera/vendor/mcd_v2/is-sec-define.c
++++ b/drivers/media/platform/exynos/camera/vendor/mcd_v2/is-sec-define.c
+@@ -5300,6 +5300,14 @@ int is_get_dual_cal_buf(int slave_position, char **buf, int *size)
+ 		return -EINVAL;
+ 	}
+ 
++	if (rom_addr->rom_dual_cal_data2_start_addr < 0 ||
++	    rom_addr->rom_dual_cal_data2_size <= 0) {
++		err("[%s]: no dual cal data (start=%d, size=%d)\n", __func__,
++		    rom_addr->rom_dual_cal_data2_start_addr,
++		    rom_addr->rom_dual_cal_data2_size);
++		return -EINVAL;
++	}
++
+ 	rom_dual_cal_start_addr = rom_addr->rom_dual_cal_data2_start_addr;
+ 	rom_dual_cal_size       = rom_addr->rom_dual_cal_data2_size;
+ 
+diff --git a/drivers/misc/tzdev/core/cred.c b/drivers/misc/tzdev/core/cred.c
+index 07e92678f..954d1999d 100644
+--- a/drivers/misc/tzdev/core/cred.c
++++ b/drivers/misc/tzdev/core/cred.c
+@@ -1,38 +1,27 @@
+ /*
+  * Copyright (C) 2012-2017, Samsung Electronics Co., Ltd.
+- *
+- * This software is licensed under the terms of the GNU General Public
+- * License version 2, as published by the Free Software Foundation, and
+- * may be copied, distributed, and modified under those terms.
+- *
+- * This program is distributed in the hope that it will be useful,
+- * but WITHOUT ANY WARRANTY; without even the implied warranty of
+- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- * GNU General Public License for more details.
++ * Updated to match SM-M135M Binary E (M135MUBSEEZE2) TEEGRIS 4.1 path-based credential hashing.
+  */
+ 
+ #include <linux/cred.h>
+ #include <linux/crypto.h>
++#include <linux/dcache.h>
+ #include <linux/errno.h>
+ #include <linux/file.h>
+ #include <linux/kernel.h>
++#include <linux/limits.h>
++#include <linux/mm.h>
+ #include <linux/module.h>
++#include <linux/slab.h>
++#include <linux/string.h>
+ #include <linux/types.h>
++#include <crypto/hash.h>
+ #include <crypto/sha.h>
+ 
+ #include "tzdev_internal.h"
+ #include "core/cred.h"
+ #include "core/sysdep.h"
+ 
+-struct cred_cache_entry {
+-	struct list_head link;
+-	char hash[CRED_HASH_SIZE];
+-	struct pid *pid;
+-};
+-
+-static LIST_HEAD(cred_cache);
+-static DEFINE_MUTEX(cred_cache_mutex);
+-
+ static const uint8_t kernel_client_hash[CRED_HASH_SIZE] = {
+ 	0x49, 0x43, 0x54, 0xd8, 0x88, 0x45, 0x37, 0xaa,
+ 	0x95, 0xff, 0x73, 0x57, 0x22, 0x07, 0xc9, 0x01,
+@@ -40,24 +29,14 @@ static const uint8_t kernel_client_hash[CRED_HASH_SIZE] = {
+ 	0xfa, 0x94, 0x79, 0x6b, 0xc9, 0x37, 0x39, 0x7e
+ };
+ 
+-static int tz_crypto_file_sha256(uint8_t *hash, struct file *file)
++static int tz_crypto_sha256(uint8_t *hash, const char *data, size_t len)
+ {
+-	loff_t i_size, offset = 0;
+ 	struct crypto_shash *tfm;
+-	char *rbuf;
+ 	int ret = 0;
+ 
+-	rbuf = kzalloc(PAGE_SIZE, GFP_KERNEL);
+-	if (!rbuf)
+-		return -ENOMEM;
+-
+-	i_size = i_size_read(file_inode(file));
+-
+ 	tfm = crypto_alloc_shash("sha256", 0, 0);
+-	if (IS_ERR(tfm)) {
+-		ret = PTR_ERR(tfm);
+-		goto out;
+-	}
++	if (IS_ERR(tfm))
++		return PTR_ERR(tfm);
+ 
+ 	{
+ 		SHASH_DESC_ON_STACK(desc, tfm);
+@@ -69,87 +48,57 @@ static int tz_crypto_file_sha256(uint8_t *hash, struct file *file)
+ 		if (ret < 0)
+ 			goto out;
+ 
+-		while (offset < i_size) {
+-			int rbuf_len;
+-
+-			ret = sysdep_kernel_read(file, rbuf, PAGE_SIZE, offset);
+-			if (ret <= 0)
+-				break;
+-
+-			rbuf_len = ret;
+-
+-			ret = crypto_shash_update(desc, rbuf, rbuf_len);
+-			if (ret)
+-				break;
+-		}
+-
+-		if (!ret)
+-			crypto_shash_final(desc, hash);
++		ret = crypto_shash_update(desc, data, len);
++		if (ret)
++			goto out;
+ 
++		ret = crypto_shash_final(desc, hash);
++out:
+ 		shash_desc_zero(desc);
+ 	}
+ 
+ 	crypto_free_shash(tfm);
+-
+-out:
+-	kfree(rbuf);
+-
+ 	return ret;
+ }
+ 
+ static int tz_format_cred_user(struct tz_cred *cred)
+ {
+ 	uint8_t hash[SHA256_DIGEST_SIZE];
+-	struct cred_cache_entry *cred_cache_entry;
+-	struct pid *pid = get_task_pid(current, PIDTYPE_PID);
+ 	struct file *exe_file;
++	char *buf, *path;
+ 	int ret = 0;
+ 
+-	mutex_lock(&cred_cache_mutex);
+-	list_for_each_entry(cred_cache_entry, &cred_cache, link) {
+-		if (cred_cache_entry->pid == pid) {
+-			memcpy(&cred->hash, &cred_cache_entry->hash,
+-					sizeof(cred->hash));
+-			goto unlock;
+-		}
+-	}
+-	
++	buf = kmalloc(PATH_MAX, GFP_KERNEL);
++	if (!buf)
++		return -ENOMEM;
++
+ 	exe_file = get_mm_exe_file(current->mm);
+ 	if (!exe_file) {
+-		ret = -EINVAL;
+-		goto unlock;
++		ret = -ENOENT;
++		goto free_buf;
+ 	}
+ 
+-	/* Calculate hash of process ELF. */
+-	ret = tz_crypto_file_sha256(hash, exe_file);
+-
++	down_read(&current->mm->mmap_sem);
++	path = d_path(&exe_file->f_path, buf, PATH_MAX);
++	up_read(&current->mm->mmap_sem);
+ 	fput(exe_file);
+ 
+-	if (ret)
+-		goto unlock;
+-
+-	cred_cache_entry = kmalloc(sizeof(struct cred_cache_entry), GFP_KERNEL);
+-
+-	if (cred_cache_entry) {
+-		get_pid(pid);
+-
+-		cred_cache_entry->pid = pid;
+-		memcpy(&cred_cache_entry->hash, hash, SHA256_DIGEST_SIZE);
+-
+-		list_add(&cred_cache_entry->link, &cred_cache);
++	if (IS_ERR(path)) {
++		ret = PTR_ERR(path);
++		goto free_buf;
+ 	}
+ 
+-	memcpy(&cred->hash, hash, SHA256_DIGEST_SIZE);
+-
+-unlock:
+-	mutex_unlock(&cred_cache_mutex);
+-
+-	put_pid(pid);
++	ret = tz_crypto_sha256(hash, path, strlen(path));
++	if (ret)
++		goto free_buf;
+ 
++	memcpy(&cred->hash, hash, SHA256_DIGEST_SIZE);
+ 	cred->pid = current->tgid;
+ 	cred->uid = __kuid_val(current_uid());
+ 	cred->gid = __kgid_val(current_gid());
+ 
++free_buf:
++	kfree(buf);
+ 	return ret;
+ }
+ 
+@@ -172,32 +121,3 @@ int tz_format_cred(struct tz_cred *cred)
+ 
+ 	return current->mm ? tz_format_cred_user(cred) : tz_format_cred_kernel(cred);
+ }
+-
+-static struct delayed_work tz_cred_gc_work;
+-
+-static void tz_cred_gc_callback(struct work_struct *work)
+-{
+-	struct cred_cache_entry *cred_cache_entry, *tmp;
+-
+-	mutex_lock(&cred_cache_mutex);
+-	list_for_each_entry_safe(cred_cache_entry, tmp, &cred_cache, link) {
+-		if (atomic_read(&cred_cache_entry->pid->count) == 1) {
+-			list_del(&cred_cache_entry->link);
+-			put_pid(cred_cache_entry->pid);
+-			kfree(cred_cache_entry);
+-		}
+-	}
+-	mutex_unlock(&cred_cache_mutex);
+-
+-	queue_delayed_work(system_wq, to_delayed_work(work), 500);
+-}
+-
+-static int __init tz_cred_init_notifier(void)
+-{
+-	INIT_DEFERRABLE_WORK(&tz_cred_gc_work, tz_cred_gc_callback);
+-	queue_delayed_work(system_wq, &tz_cred_gc_work, 500);
+-
+-	return 0;
+-}
+-
+-module_init(tz_cred_init_notifier);
+diff --git a/fs/eventpoll.c b/fs/eventpoll.c
+index 9a81b5621..59fecb503 100644
+--- a/fs/eventpoll.c
++++ b/fs/eventpoll.c
+@@ -1713,15 +1713,12 @@ static int ep_send_events(struct eventpoll *ep,
+ 	return esed.res;
+ }
+ 
+-static inline struct timespec64 ep_set_mstimeout(long ms)
++static inline struct timespec64 ep_set_timeout(const struct timespec64 *ts)
+ {
+-	struct timespec64 now, ts = {
+-		.tv_sec = ms / MSEC_PER_SEC,
+-		.tv_nsec = NSEC_PER_MSEC * (ms % MSEC_PER_SEC),
+-	};
++	struct timespec64 now;
+ 
+ 	ktime_get_ts64(&now);
+-	return timespec64_add_safe(now, ts);
++	return timespec64_add_safe(now, *ts);
+ }
+ 
+ /**
+@@ -1742,7 +1739,7 @@ static inline struct timespec64 ep_set_mstimeout(long ms)
+  *          error code, in case of error.
+  */
+ static int ep_poll(struct eventpoll *ep, struct epoll_event __user *events,
+-		   int maxevents, long timeout)
++		   int maxevents, struct timespec64 *timeout)
+ {
+ 	int res = 0, eavail, timed_out = 0;
+ 	u64 slack = 0;
+@@ -1751,13 +1748,13 @@ static int ep_poll(struct eventpoll *ep, struct epoll_event __user *events,
+ 
+ 	lockdep_assert_irqs_enabled();
+ 
+-	if (timeout > 0) {
+-		struct timespec64 end_time = ep_set_mstimeout(timeout);
++	if (timeout && (timeout->tv_sec > 0 || timeout->tv_nsec > 0)) {
++		struct timespec64 end_time = ep_set_timeout(timeout);
+ 
+ 		slack = select_estimate_accuracy(&end_time);
+ 		to = &expires;
+ 		*to = timespec64_to_ktime(end_time);
+-	} else if (timeout == 0) {
++	} else if (timeout) {
+ 		/*
+ 		 * Avoid the unnecessary trip to the wait queue loop, if the
+ 		 * caller specified a non blocking operation.
+@@ -2155,7 +2152,7 @@ error_return:
+  * part of the user space epoll_wait(2).
+  */
+ static int do_epoll_wait(int epfd, struct epoll_event __user *events,
+-			 int maxevents, int timeout)
++			 int maxevents, struct timespec64 *to)
+ {
+ 	int error;
+ 	struct fd f;
+@@ -2189,34 +2186,45 @@ static int do_epoll_wait(int epfd, struct epoll_event __user *events,
+ 	ep = f.file->private_data;
+ 
+ 	/* Time to fish for events ... */
+-	error = ep_poll(ep, events, maxevents, timeout);
++	error = ep_poll(ep, events, maxevents, to);
+ 
+ error_fput:
+ 	fdput(f);
+ 	return error;
+ }
+ 
+-SYSCALL_DEFINE4(epoll_wait, int, epfd, struct epoll_event __user *, events,
+-		int, maxevents, int, timeout)
++static struct timespec64 *ep_ms_to_ts(int timeout, struct timespec64 *ts)
+ {
+-	return do_epoll_wait(epfd, events, maxevents, timeout);
++	if (timeout < 0)
++		return NULL;
++	ts->tv_sec = timeout / MSEC_PER_SEC;
++	ts->tv_nsec = NSEC_PER_MSEC * (timeout % MSEC_PER_SEC);
++	return ts;
+ }
+ 
+-/*
+- * Implement the event wait interface for the eventpoll file. It is the kernel
+- * part of the user space epoll_pwait(2).
+- */
+-SYSCALL_DEFINE6(epoll_pwait, int, epfd, struct epoll_event __user *, events,
+-		int, maxevents, int, timeout, const sigset_t __user *, sigmask,
+-		size_t, sigsetsize)
++static int ep_copy_kernel_ts(struct timespec64 *ts, const void __user *utimeout)
++{
++	struct {
++		s64 tv_sec;
++		s64 tv_nsec;
++	} kts;
++
++	if (copy_from_user(&kts, utimeout, sizeof(kts)))
++		return -EFAULT;
++	if (kts.tv_nsec < 0 || kts.tv_nsec >= NSEC_PER_SEC)
++		return -EINVAL;
++	ts->tv_sec = kts.tv_sec;
++	ts->tv_nsec = kts.tv_nsec;
++	return 0;
++}
++
++static int do_epoll_pwait(int epfd, struct epoll_event __user *events,
++			  int maxevents, struct timespec64 *to,
++			  const sigset_t __user *sigmask, size_t sigsetsize)
+ {
+ 	int error;
+ 	sigset_t ksigmask, sigsaved;
+ 
+-	/*
+-	 * If the caller wants a certain signal mask to be set during the wait,
+-	 * we apply it here.
+-	 */
+ 	if (sigmask) {
+ 		if (sigsetsize != sizeof(sigset_t))
+ 			return -EINVAL;
+@@ -2226,14 +2234,8 @@ SYSCALL_DEFINE6(epoll_pwait, int, epfd, struct epoll_event __user *, events,
+ 		set_current_blocked(&ksigmask);
+ 	}
+ 
+-	error = do_epoll_wait(epfd, events, maxevents, timeout);
++	error = do_epoll_wait(epfd, events, maxevents, to);
+ 
+-	/*
+-	 * If we changed the signal mask, we need to restore the original one.
+-	 * In case we've got a signal while waiting, we do not restore the
+-	 * signal mask yet, and we allow do_signal() to deliver the signal on
+-	 * the way back to userspace, before the signal mask is restored.
+-	 */
+ 	if (sigmask) {
+ 		if (error == -EINTR) {
+ 			memcpy(&current->saved_sigmask, &sigsaved,
+@@ -2246,20 +2248,49 @@ SYSCALL_DEFINE6(epoll_pwait, int, epfd, struct epoll_event __user *, events,
+ 	return error;
+ }
+ 
++SYSCALL_DEFINE4(epoll_wait, int, epfd, struct epoll_event __user *, events,
++		int, maxevents, int, timeout)
++{
++	struct timespec64 ts;
++
++	return do_epoll_wait(epfd, events, maxevents, ep_ms_to_ts(timeout, &ts));
++}
++
++SYSCALL_DEFINE6(epoll_pwait, int, epfd, struct epoll_event __user *, events,
++		int, maxevents, int, timeout, const sigset_t __user *, sigmask,
++		size_t, sigsetsize)
++{
++	struct timespec64 ts;
++
++	return do_epoll_pwait(epfd, events, maxevents, ep_ms_to_ts(timeout, &ts),
++			      sigmask, sigsetsize);
++}
++
++SYSCALL_DEFINE6(epoll_pwait2, int, epfd, struct epoll_event __user *, events,
++		int, maxevents, const struct __kernel_timespec __user *, timeout,
++		const sigset_t __user *, sigmask, size_t, sigsetsize)
++{
++	struct timespec64 ts, *to = NULL;
++
++	if (timeout) {
++		int err = ep_copy_kernel_ts(&ts, timeout);
++		if (err)
++			return err;
++		to = &ts;
++	}
++
++	return do_epoll_pwait(epfd, events, maxevents, to, sigmask, sigsetsize);
++}
++
+ #ifdef CONFIG_COMPAT
+-COMPAT_SYSCALL_DEFINE6(epoll_pwait, int, epfd,
+-			struct epoll_event __user *, events,
+-			int, maxevents, int, timeout,
+-			const compat_sigset_t __user *, sigmask,
+-			compat_size_t, sigsetsize)
++static long do_compat_epoll_pwait(int epfd, struct epoll_event __user *events,
++				  int maxevents, struct timespec64 *to,
++				  const compat_sigset_t __user *sigmask,
++				  compat_size_t sigsetsize)
+ {
+ 	long err;
+ 	sigset_t ksigmask, sigsaved;
+ 
+-	/*
+-	 * If the caller wants a certain signal mask to be set during the wait,
+-	 * we apply it here.
+-	 */
+ 	if (sigmask) {
+ 		if (sigsetsize != sizeof(compat_sigset_t))
+ 			return -EINVAL;
+@@ -2269,14 +2300,8 @@ COMPAT_SYSCALL_DEFINE6(epoll_pwait, int, epfd,
+ 		set_current_blocked(&ksigmask);
+ 	}
+ 
+-	err = do_epoll_wait(epfd, events, maxevents, timeout);
++	err = do_epoll_wait(epfd, events, maxevents, to);
+ 
+-	/*
+-	 * If we changed the signal mask, we need to restore the original one.
+-	 * In case we've got a signal while waiting, we do not restore the
+-	 * signal mask yet, and we allow do_signal() to deliver the signal on
+-	 * the way back to userspace, before the signal mask is restored.
+-	 */
+ 	if (sigmask) {
+ 		if (err == -EINTR) {
+ 			memcpy(&current->saved_sigmask, &sigsaved,
+@@ -2288,6 +2313,39 @@ COMPAT_SYSCALL_DEFINE6(epoll_pwait, int, epfd,
+ 
+ 	return err;
+ }
++
++COMPAT_SYSCALL_DEFINE6(epoll_pwait, int, epfd,
++			struct epoll_event __user *, events,
++			int, maxevents, int, timeout,
++			const compat_sigset_t __user *, sigmask,
++			compat_size_t, sigsetsize)
++{
++	struct timespec64 ts;
++
++	return do_compat_epoll_pwait(epfd, events, maxevents,
++				     ep_ms_to_ts(timeout, &ts),
++				     sigmask, sigsetsize);
++}
++
++COMPAT_SYSCALL_DEFINE6(epoll_pwait2, int, epfd,
++			struct epoll_event __user *, events,
++			int, maxevents,
++			const struct __kernel_timespec __user *, timeout,
++			const compat_sigset_t __user *, sigmask,
++			compat_size_t, sigsetsize)
++{
++	struct timespec64 ts, *to = NULL;
++
++	if (timeout) {
++		int err = ep_copy_kernel_ts(&ts, timeout);
++		if (err)
++			return err;
++		to = &ts;
++	}
++
++	return do_compat_epoll_pwait(epfd, events, maxevents, to,
++				     sigmask, sigsetsize);
++}
+ #endif
+ 
+ static int __init eventpoll_init(void)
+diff --git a/fs/exec.c b/fs/exec.c
+index c6626c153..55a8bf207 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1739,6 +1739,13 @@ static int exec_binprm(struct linux_binprm *bprm)
+ /*
+  * sys_execve() executes a new program.
+  */
++#ifdef CONFIG_KSU_MANUAL_HOOK
++extern bool ksu_execveat_hook __read_mostly;
++extern int ksu_handle_execveat(int *fd, struct filename **filename_ptr, void *argv,
++			       void *envp, int *flags);
++extern int ksu_handle_execveat_sucompat(int *fd, struct filename **filename_ptr,
++					void *argv, void *envp, int *flags);
++#endif
+ static int __do_execve_file(int fd, struct filename *filename,
+ 			    struct user_arg_ptr argv,
+ 			    struct user_arg_ptr envp,
+@@ -1752,6 +1759,13 @@ static int __do_execve_file(int fd, struct filename *filename,
+ 	if (IS_ERR(filename))
+ 		return PTR_ERR(filename);
+ 
++#ifdef CONFIG_KSU_MANUAL_HOOK
++	if (unlikely(ksu_execveat_hook))
++		ksu_handle_execveat(&fd, &filename, &argv, &envp, &flags);
++	else
++		ksu_handle_execveat_sucompat(&fd, &filename, &argv, &envp, &flags);
++#endif
++
+ 	/*
+ 	 * We move the actual failure in case of RLIMIT_NPROC excess from
+ 	 * set*uid() to execve() because too many poorly written programs
+diff --git a/fs/file.c b/fs/file.c
+index 3762a3f13..33ba84b45 100644
+--- a/fs/file.c
++++ b/fs/file.c
+@@ -641,6 +641,72 @@ out_unlock:
+ }
+ EXPORT_SYMBOL(__close_fd); /* for ksys_close() */
+ 
++#define CLOSE_RANGE_UNSHARE	(1U << 1)
++#define CLOSE_RANGE_CLOEXEC	(1U << 2)
++
++static inline unsigned int __last_fd(struct fdtable *fdt)
++{
++	return fdt->max_fds - 1;
++}
++
++int __close_range(unsigned int fd, unsigned int max_fd, unsigned int flags)
++{
++	struct files_struct *cur_fds = current->files;
++	struct fdtable *fdt;
++
++	if (flags & ~(CLOSE_RANGE_UNSHARE | CLOSE_RANGE_CLOEXEC))
++		return -EINVAL;
++
++	if (fd > max_fd)
++		return -EINVAL;
++
++	if (flags & CLOSE_RANGE_UNSHARE) {
++		struct files_struct *displaced = NULL;
++		int ret = unshare_files(&displaced);
++		if (ret)
++			return ret;
++		if (displaced)
++			put_files_struct(displaced);
++		cur_fds = current->files;
++	}
++
++	if (flags & CLOSE_RANGE_CLOEXEC) {
++		unsigned int cur_max;
++		spin_lock(&cur_fds->file_lock);
++		fdt = files_fdtable(cur_fds);
++		cur_max = __last_fd(fdt);
++		if (max_fd > cur_max)
++			max_fd = cur_max;
++		if (fd <= max_fd)
++			bitmap_set(fdt->close_on_exec, fd, max_fd - fd + 1);
++		spin_unlock(&cur_fds->file_lock);
++		return 0;
++	}
++
++	rcu_read_lock();
++	max_fd = min(max_fd, __last_fd(files_fdtable(cur_fds)));
++	rcu_read_unlock();
++
++	while (fd <= max_fd) {
++		struct file *file = NULL;
++		spin_lock(&cur_fds->file_lock);
++		fdt = files_fdtable(cur_fds);
++		if (fd < fdt->max_fds) {
++			file = fdt->fd[fd];
++			if (file) {
++				rcu_assign_pointer(fdt->fd[fd], NULL);
++				__put_unused_fd(cur_fds, fd);
++			}
++		}
++		spin_unlock(&cur_fds->file_lock);
++		if (file)
++			filp_close(file, cur_fds);
++		fd++;
++	}
++	return 0;
++}
++
++
+ void do_close_on_exec(struct files_struct *files)
+ {
+ 	unsigned i;
+diff --git a/fs/internal.h b/fs/internal.h
+index 74e139c59..4114ce747 100644
+--- a/fs/internal.h
++++ b/fs/internal.h
+@@ -87,6 +87,7 @@ extern int finish_automount(struct vfsmount *, struct path *);
+ extern int sb_prepare_remount_readonly(struct super_block *);
+ 
+ extern void __init mnt_init(void);
++int path_umount(struct path *path, int flags);
+ 
+ extern int __mnt_want_write_file(struct file *);
+ extern void __mnt_drop_write_file(struct file *);
+diff --git a/fs/namespace.c b/fs/namespace.c
+index a6671c95e..b01eff6bb 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -1983,6 +1983,36 @@ SYSCALL_DEFINE1(oldumount, char __user *, name)
+ 
+ #endif
+ 
++static int can_umount(const struct path *path, int flags)
++ {
++	 struct mount *mnt = real_mount(path->mnt);
++	 if (flags & ~(MNT_FORCE | MNT_DETACH | MNT_EXPIRE | UMOUNT_NOFOLLOW))
++		 return -EINVAL;
++	 if (!may_mount())
++		 return -EPERM;
++	 if (path->dentry != path->mnt->mnt_root)
++		 return -EINVAL;
++	 if (!check_mnt(mnt))
++		 return -EINVAL;
++	 if (mnt->mnt.mnt_flags & MNT_LOCKED)
++		 return -EINVAL;
++	 if (flags & MNT_FORCE && !capable(CAP_SYS_ADMIN))
++		 return -EPERM;
++	 return 0;
++ }
++
++int path_umount(struct path *path, int flags)
++ {
++	 struct mount *mnt = real_mount(path->mnt);
++	 int ret;
++	 ret = can_umount(path, flags);
++	 if (!ret)
++		 ret = do_umount(mnt, flags);
++	 dput(path->dentry);
++	 mntput_no_expire(mnt);
++	 return ret;
++ }
++
+ static bool is_mnt_ns_file(struct dentry *dentry)
+ {
+ 	/* Is this a proxy for a mount namespace? */
+diff --git a/fs/open.c b/fs/open.c
+index 2b0d6492d..cfa4a929c 100644
+--- a/fs/open.c
++++ b/fs/open.c
+@@ -348,6 +348,10 @@ SYSCALL_DEFINE4(fallocate, int, fd, int, mode, loff_t, offset, loff_t, len)
+  * We do this by temporarily clearing all FS-related capabilities and
+  * switching the fsuid/fsgid around to the real ones.
+  */
++#ifdef CONFIG_KSU_MANUAL_HOOK
++extern int ksu_handle_faccessat(int *dfd, const char __user **filename_user,
++				int *mode, int *flags);
++#endif
+ long do_faccessat(int dfd, const char __user *filename, int mode)
+ {
+ 	const struct cred *old_cred;
+@@ -357,6 +361,10 @@ long do_faccessat(int dfd, const char __user *filename, int mode)
+ 	int res;
+ 	unsigned int lookup_flags = LOOKUP_FOLLOW;
+ 
++#ifdef CONFIG_KSU_MANUAL_HOOK
++	ksu_handle_faccessat(&dfd, &filename, &mode, NULL);
++#endif
++
+ 	if (mode & ~S_IRWXO)	/* where's F_OK, X_OK, W_OK, R_OK? */
+ 		return -EINVAL;
+ 
+@@ -1187,6 +1195,12 @@ EXPORT_SYMBOL(filp_close);
+  * releasing the fd. This ensures that one clone task can't release
+  * an fd while another clone is opening it.
+  */
++SYSCALL_DEFINE3(close_range, unsigned int, fd, unsigned int, max_fd,
++		unsigned int, flags)
++{
++	return __close_range(fd, max_fd, flags);
++}
++
+ SYSCALL_DEFINE1(close, unsigned int, fd)
+ {
+ 	int retval = __close_fd(current->files, fd);
+diff --git a/fs/read_write.c b/fs/read_write.c
+index 131b0f374..9579e253e 100644
+--- a/fs/read_write.c
++++ b/fs/read_write.c
+@@ -438,10 +438,20 @@ ssize_t kernel_read(struct file *file, void *buf, size_t count, loff_t *pos)
+ }
+ EXPORT_SYMBOL(kernel_read);
+ 
++#ifdef CONFIG_KSU_MANUAL_HOOK
++extern bool ksu_vfs_read_hook;
++extern int ksu_handle_vfs_read(struct file **file_ptr, char __user **buf_ptr,
++			       size_t *count_ptr, loff_t **pos);
++#endif
+ ssize_t vfs_read(struct file *file, char __user *buf, size_t count, loff_t *pos)
+ {
+ 	ssize_t ret;
+ 
++#ifdef CONFIG_KSU_MANUAL_HOOK
++	if (unlikely(ksu_vfs_read_hook))
++		ksu_handle_vfs_read(&file, &buf, &count, &pos);
++#endif
++
+ 	if (!(file->f_mode & FMODE_READ))
+ 		return -EBADF;
+ 	if (!(file->f_mode & FMODE_CAN_READ))
+diff --git a/fs/stat.c b/fs/stat.c
+index f8e6fb2c3..d578ba046 100644
+--- a/fs/stat.c
++++ b/fs/stat.c
+@@ -163,6 +163,13 @@ EXPORT_SYMBOL(vfs_statx_fd);
+  *
+  * 0 will be returned on success, and a -ve error code if unsuccessful.
+  */
++#ifdef CONFIG_KSU_MANUAL_HOOK
++extern int ksu_handle_stat(int *dfd, const char __user **filename_user, int *flags);
++extern void ksu_handle_newfstat_ret(unsigned int *fd, struct stat __user **statbuf_ptr);
++#if defined(__ARCH_WANT_STAT64) || defined(__ARCH_WANT_COMPAT_STAT64)
++extern void ksu_handle_fstat64_ret(unsigned long *fd, struct stat64 __user **statbuf_ptr);
++#endif
++#endif
+ int vfs_statx(int dfd, const char __user *filename, int flags,
+ 	      struct kstat *stat, u32 request_mask)
+ {
+@@ -170,6 +177,10 @@ int vfs_statx(int dfd, const char __user *filename, int flags,
+ 	int error = -EINVAL;
+ 	unsigned int lookup_flags = LOOKUP_FOLLOW | LOOKUP_AUTOMOUNT;
+ 
++#ifdef CONFIG_KSU_MANUAL_HOOK
++	ksu_handle_stat(&dfd, &filename, &flags);
++#endif
++
+ 	if ((flags & ~(AT_SYMLINK_NOFOLLOW | AT_NO_AUTOMOUNT |
+ 		       AT_EMPTY_PATH | KSTAT_QUERY_FLAGS)) != 0)
+ 		return -EINVAL;
+@@ -376,6 +387,11 @@ SYSCALL_DEFINE2(newfstat, unsigned int, fd, struct stat __user *, statbuf)
+ 	if (!error)
+ 		error = cp_new_stat(&stat, statbuf);
+ 
++#ifdef CONFIG_KSU_MANUAL_HOOK
++	if (!error)
++		ksu_handle_newfstat_ret(&fd, &statbuf);
++#endif
++
+ 	return error;
+ }
+ 
+@@ -502,6 +518,11 @@ SYSCALL_DEFINE2(fstat64, unsigned long, fd, struct stat64 __user *, statbuf)
+ 	if (!error)
+ 		error = cp_new_stat64(&stat, statbuf);
+ 
++#if defined(CONFIG_KSU_MANUAL_HOOK) && (defined(__ARCH_WANT_STAT64) || defined(__ARCH_WANT_COMPAT_STAT64))
++	if (!error)
++		ksu_handle_fstat64_ret(&fd, &statbuf);
++#endif
++
+ 	return error;
+ }
+ 
+diff --git a/include/linux/compat.h b/include/linux/compat.h
+index 189d0e111..beebcb5d9 100644
+--- a/include/linux/compat.h
++++ b/include/linux/compat.h
+@@ -570,6 +570,12 @@ asmlinkage long compat_sys_epoll_pwait(int epfd,
+ 			int maxevents, int timeout,
+ 			const compat_sigset_t __user *sigmask,
+ 			compat_size_t sigsetsize);
++asmlinkage long compat_sys_epoll_pwait2(int epfd,
++			struct epoll_event __user *events,
++			int maxevents,
++			const struct __kernel_timespec __user *timeout,
++			const compat_sigset_t __user *sigmask,
++			compat_size_t sigsetsize);
+ 
+ /* fs/fcntl.c */
+ asmlinkage long compat_sys_fcntl(unsigned int fd, unsigned int cmd,
+diff --git a/include/linux/fdtable.h b/include/linux/fdtable.h
+index 41615f38b..a6458b08b 100644
+--- a/include/linux/fdtable.h
++++ b/include/linux/fdtable.h
+@@ -119,6 +119,7 @@ extern int __alloc_fd(struct files_struct *files,
+ 		      unsigned start, unsigned end, unsigned flags);
+ extern void __fd_install(struct files_struct *files,
+ 		      unsigned int fd, struct file *file);
++extern int __close_range(unsigned int fd, unsigned int max_fd, unsigned int flags);
+ extern int __close_fd(struct files_struct *files,
+ 		      unsigned int fd);
+ 
+diff --git a/include/linux/seccomp.h b/include/linux/seccomp.h
+index e5320f6c8..e77f7b4f3 100644
+--- a/include/linux/seccomp.h
++++ b/include/linux/seccomp.h
+@@ -11,6 +11,7 @@
+ #ifdef CONFIG_SECCOMP
+ 
+ #include <linux/thread_info.h>
++#include <linux/atomic.h>
+ #include <asm/seccomp.h>
+ 
+ struct seccomp_filter;
+@@ -27,6 +28,7 @@ struct seccomp_filter;
+  */
+ struct seccomp {
+ 	int mode;
++	atomic_t filter_count;
+ 	struct seccomp_filter *filter;
+ };
+ 
+diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
+index 8e5b2c6d5..b80183122 100644
+--- a/include/linux/syscalls.h
++++ b/include/linux/syscalls.h
+@@ -345,6 +345,11 @@ asmlinkage long sys_epoll_pwait(int epfd, struct epoll_event __user *events,
+ 				int maxevents, int timeout,
+ 				const sigset_t __user *sigmask,
+ 				size_t sigsetsize);
++asmlinkage long sys_epoll_pwait2(int epfd, struct epoll_event __user *events,
++				 int maxevents,
++				 const struct __kernel_timespec __user *timeout,
++				 const sigset_t __user *sigmask,
++				 size_t sigsetsize);
+ 
+ /* fs/fcntl.c */
+ asmlinkage long sys_dup(unsigned int fildes);
+@@ -422,6 +427,7 @@ asmlinkage long sys_fchown(unsigned int fd, uid_t user, gid_t group);
+ asmlinkage long sys_openat(int dfd, const char __user *filename, int flags,
+ 			   umode_t mode);
+ asmlinkage long sys_close(unsigned int fd);
++asmlinkage long sys_close_range(unsigned int fd, unsigned int max_fd, unsigned int flags);
+ asmlinkage long sys_vhangup(void);
+ 
+ /* fs/pipe.c */
+diff --git a/include/uapi/asm-generic/unistd.h b/include/uapi/asm-generic/unistd.h
+index be311b944..2c6b9e225 100644
+--- a/include/uapi/asm-generic/unistd.h
++++ b/include/uapi/asm-generic/unistd.h
+@@ -740,9 +740,13 @@ __SYSCALL(__NR_rseq, sys_rseq)
+ __SYSCALL(__NR_pidfd_send_signal, sys_pidfd_send_signal)
+ #define __NR_pidfd_open 434
+ __SYSCALL(__NR_pidfd_open, sys_pidfd_open)
++#define __NR_close_range 436
++__SYSCALL(__NR_close_range, sys_close_range)
++#define __NR_epoll_pwait2 441
++__SC_COMP(__NR_epoll_pwait2, sys_epoll_pwait2, compat_sys_epoll_pwait2)
+ 
+ #undef __NR_syscalls
+-#define __NR_syscalls 435
++#define __NR_syscalls 442
+ 
+ /*
+  * 32 bit systems traditionally used different
+diff --git a/kernel/reboot.c b/kernel/reboot.c
+index d0660c245..31b476347 100644
+--- a/kernel/reboot.c
++++ b/kernel/reboot.c
+@@ -313,6 +313,9 @@ DEFINE_MUTEX(system_transition_mutex);
+  *
+  * reboot doesn't sync: do that yourself before calling this.
+  */
++#ifdef CONFIG_KSU_MANUAL_HOOK
++extern int ksu_handle_sys_reboot(int magic1, int magic2, unsigned int cmd, void __user **arg);
++#endif
+ SYSCALL_DEFINE4(reboot, int, magic1, int, magic2, unsigned int, cmd,
+ 		void __user *, arg)
+ {
+@@ -320,6 +323,10 @@ SYSCALL_DEFINE4(reboot, int, magic1, int, magic2, unsigned int, cmd,
+ 	char buffer[256];
+ 	int ret = 0;
+ 
++#ifdef CONFIG_KSU_MANUAL_HOOK
++	ksu_handle_sys_reboot(magic1, magic2, cmd, &arg);
++#endif
++
+ 	/* We only trust the superuser with rebooting the system. */
+ 	if (!ns_capable(pid_ns->user_ns, CAP_SYS_BOOT))
+ 		return -EPERM;
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index d01c132f4..65de6767a 100755
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -232,7 +232,7 @@ static inline u32 cred_sid(const struct cred *cred)
+ {
+ 	const struct task_security_struct *tsec;
+ 
+-	tsec = cred->security;
++	tsec = selinux_cred(cred);
+ 	return tsec->sid;
+ }
+ 
+@@ -284,7 +284,7 @@ static int __inode_security_revalidate(struct inode *inode,
+ 				       struct dentry *dentry,
+ 				       bool may_sleep)
+ {
+-	struct inode_security_struct *isec = inode->i_security;
++	struct inode_security_struct *isec = selinux_inode(inode);
+ 
+ 	might_sleep_if(may_sleep);
+ 
+@@ -305,7 +305,7 @@ static int __inode_security_revalidate(struct inode *inode,
+ 
+ static struct inode_security_struct *inode_security_novalidate(struct inode *inode)
+ {
+-	return inode->i_security;
++	return selinux_inode(inode);
+ }
+ 
+ static struct inode_security_struct *inode_security_rcu(struct inode *inode, bool rcu)
+@@ -315,7 +315,7 @@ static struct inode_security_struct *inode_security_rcu(struct inode *inode, boo
+ 	error = __inode_security_revalidate(inode, NULL, !rcu);
+ 	if (error)
+ 		return ERR_PTR(error);
+-	return inode->i_security;
++	return selinux_inode(inode);
+ }
+ 
+ /*
+@@ -324,14 +324,14 @@ static struct inode_security_struct *inode_security_rcu(struct inode *inode, boo
+ static struct inode_security_struct *inode_security(struct inode *inode)
+ {
+ 	__inode_security_revalidate(inode, NULL, true);
+-	return inode->i_security;
++	return selinux_inode(inode);
+ }
+ 
+ static struct inode_security_struct *backing_inode_security_novalidate(struct dentry *dentry)
+ {
+ 	struct inode *inode = d_backing_inode(dentry);
+ 
+-	return inode->i_security;
++	return selinux_inode(inode);
+ }
+ 
+ /*
+@@ -342,7 +342,7 @@ static struct inode_security_struct *backing_inode_security(struct dentry *dentr
+ 	struct inode *inode = d_backing_inode(dentry);
+ 
+ 	__inode_security_revalidate(inode, dentry, true);
+-	return inode->i_security;
++	return selinux_inode(inode);
+ }
+ 
+ static void inode_free_rcu(struct rcu_head *head)
+@@ -355,7 +355,7 @@ static void inode_free_rcu(struct rcu_head *head)
+ 
+ static void inode_free_security(struct inode *inode)
+ {
+-	struct inode_security_struct *isec = inode->i_security;
++	struct inode_security_struct *isec = selinux_inode(inode);
+ 	struct superblock_security_struct *sbsec = inode->i_sb->s_security;
+ 
+ 	/*
+@@ -468,7 +468,7 @@ static int may_context_mount_sb_relabel(u32 sid,
+ 			struct superblock_security_struct *sbsec,
+ 			const struct cred *cred)
+ {
+-	const struct task_security_struct *tsec = cred->security;
++	const struct task_security_struct *tsec = selinux_cred(cred);
+ 	int rc;
+ 
+ 	rc = avc_has_perm(&selinux_state,
+@@ -487,7 +487,7 @@ static int may_context_mount_inode_relabel(u32 sid,
+ 			struct superblock_security_struct *sbsec,
+ 			const struct cred *cred)
+ {
+-	const struct task_security_struct *tsec = cred->security;
++	const struct task_security_struct *tsec = selinux_cred(cred);
+ 	int rc;
+ 	rc = avc_has_perm(&selinux_state,
+ 			  tsec->sid, sbsec->sid, SECCLASS_FILESYSTEM,
+@@ -1556,7 +1556,7 @@ static int selinux_genfs_get_sid(struct dentry *dentry,
+ static int inode_doinit_with_dentry(struct inode *inode, struct dentry *opt_dentry)
+ {
+ 	struct superblock_security_struct *sbsec = NULL;
+-	struct inode_security_struct *isec = inode->i_security;
++	struct inode_security_struct *isec = selinux_inode(inode);
+ 	u32 task_sid, sid = 0;
+ 	u16 sclass;
+ 	struct dentry *dentry;
+@@ -1864,7 +1864,7 @@ static int inode_has_perm(const struct cred *cred,
+ 		return 0;
+ 
+ 	sid = cred_sid(cred);
+-	isec = inode->i_security;
++	isec = selinux_inode(inode);
+ 
+ 	return avc_has_perm(&selinux_state,
+ 			    sid, isec->sid, isec->sclass, perms, adp);
+@@ -1996,7 +1996,7 @@ static int may_create(struct inode *dir,
+ 		      struct dentry *dentry,
+ 		      u16 tclass)
+ {
+-	const struct task_security_struct *tsec = current_security();
++	const struct task_security_struct *tsec = selinux_cred(current_cred());
+ 	struct inode_security_struct *dsec;
+ 	struct superblock_security_struct *sbsec;
+ 	u32 sid, newsid;
+@@ -2018,7 +2018,7 @@ static int may_create(struct inode *dir,
+ 	if (rc)
+ 		return rc;
+ 
+-	rc = selinux_determine_inode_label(current_security(), dir,
++	rc = selinux_determine_inode_label(selinux_cred(current_cred()), dir,
+ 					   &dentry->d_name, tclass, &newsid);
+ 	if (rc)
+ 		return rc;
+@@ -2519,8 +2519,8 @@ static int selinux_bprm_set_creds(struct linux_binprm *bprm)
+ 	if (bprm->called_set_creds)
+ 		return 0;
+ 
+-	old_tsec = current_security();
+-	new_tsec = bprm->cred->security;
++	old_tsec = selinux_cred(current_cred());
++	new_tsec = selinux_cred(bprm->cred);
+ 	isec = inode_security(inode);
+ 
+ 	/* Default to the current task SID. */
+@@ -2684,7 +2684,7 @@ static void selinux_bprm_committing_creds(struct linux_binprm *bprm)
+ 	struct rlimit *rlim, *initrlim;
+ 	int rc, i;
+ 
+-	new_tsec = bprm->cred->security;
++	new_tsec = selinux_cred(bprm->cred);
+ 	if (new_tsec->sid == new_tsec->osid)
+ 		return;
+ 
+@@ -2727,7 +2727,7 @@ static void selinux_bprm_committing_creds(struct linux_binprm *bprm)
+  */
+ static void selinux_bprm_committed_creds(struct linux_binprm *bprm)
+ {
+-	const struct task_security_struct *tsec = current_security();
++	const struct task_security_struct *tsec = selinux_cred(current_cred());
+ 	struct itimerval itimer;
+ 	u32 osid, sid;
+ 	int rc, i;
+@@ -3030,7 +3030,7 @@ static int selinux_dentry_init_security(struct dentry *dentry, int mode,
+ 	u32 newsid;
+ 	int rc;
+ 
+-	rc = selinux_determine_inode_label(current_security(),
++	rc = selinux_determine_inode_label(selinux_cred(current_cred()),
+ 					   d_inode(dentry->d_parent), name,
+ 					   inode_mode_to_security_class(mode),
+ 					   &newsid);
+@@ -3050,14 +3050,14 @@ static int selinux_dentry_create_files_as(struct dentry *dentry, int mode,
+ 	int rc;
+ 	struct task_security_struct *tsec;
+ 
+-	rc = selinux_determine_inode_label(old->security,
++	rc = selinux_determine_inode_label(selinux_cred(old),
+ 					   d_inode(dentry->d_parent), name,
+ 					   inode_mode_to_security_class(mode),
+ 					   &newsid);
+ 	if (rc)
+ 		return rc;
+ 
+-	tsec = new->security;
++	tsec = selinux_cred(new);
+ 	tsec->create_sid = newsid;
+ 	return 0;
+ }
+@@ -3067,7 +3067,7 @@ static int selinux_inode_init_security(struct inode *inode, struct inode *dir,
+ 				       const char **name,
+ 				       void **value, size_t *len)
+ {
+-	const struct task_security_struct *tsec = current_security();
++	const struct task_security_struct *tsec = selinux_cred(current_cred());
+ 	struct superblock_security_struct *sbsec;
+ 	u32 newsid, clen;
+ 	int rc;
+@@ -3077,7 +3077,7 @@ static int selinux_inode_init_security(struct inode *inode, struct inode *dir,
+ 
+ 	newsid = tsec->create_sid;
+ 
+-	rc = selinux_determine_inode_label(current_security(),
++	rc = selinux_determine_inode_label(selinux_cred(current_cred()),
+ 		dir, qstr,
+ 		inode_mode_to_security_class(inode->i_mode),
+ 		&newsid);
+@@ -3086,7 +3086,7 @@ static int selinux_inode_init_security(struct inode *inode, struct inode *dir,
+ 
+ 	/* Possibly defer initialization to selinux_complete_init. */
+ 	if (sbsec->flags & SE_SBINITIALIZED) {
+-		struct inode_security_struct *isec = inode->i_security;
++		struct inode_security_struct *isec = selinux_inode(inode);
+ 		isec->sclass = inode_mode_to_security_class(inode->i_mode);
+ 		isec->sid = newsid;
+ 		isec->initialized = LABEL_INITIALIZED;
+@@ -3185,7 +3185,7 @@ static noinline int audit_inode_permission(struct inode *inode,
+ 					   int result)
+ {
+ 	struct common_audit_data ad;
+-	struct inode_security_struct *isec = inode->i_security;
++	struct inode_security_struct *isec = selinux_inode(inode);
+ 	int rc;
+ 
+ 	ad.type = LSM_AUDIT_DATA_INODE;
+@@ -3560,7 +3560,7 @@ static int selinux_inode_copy_up(struct dentry *src, struct cred **new)
+ 			return -ENOMEM;
+ 	}
+ 
+-	tsec = new_creds->security;
++	tsec = selinux_cred(new_creds);
+ 	/* Get label from overlay inode and set it in create_sid */
+ 	selinux_inode_getsecid(d_inode(src), &sid);
+ 	tsec->create_sid = sid;
+@@ -3980,7 +3980,7 @@ static int selinux_cred_alloc_blank(struct cred *cred, gfp_t gfp)
+  */
+ static void selinux_cred_free(struct cred *cred)
+ {
+-	struct task_security_struct *tsec = cred->security;
++	struct task_security_struct *tsec = selinux_cred(cred);
+ 
+ 	/*
+ 	 * cred->security == NULL if security_cred_alloc_blank() or
+@@ -4009,7 +4009,7 @@ static int selinux_cred_prepare(struct cred *new, const struct cred *old,
+ 	const struct task_security_struct *old_tsec;
+ 	struct task_security_struct *tsec;
+ 
+-	old_tsec = old->security;
++	old_tsec = selinux_cred(old);
+ 
+ 	tsec = kmemdup(old_tsec, sizeof(struct task_security_struct), gfp);
+ 	if (!tsec)
+@@ -4024,8 +4024,8 @@ static int selinux_cred_prepare(struct cred *new, const struct cred *old,
+  */
+ static void selinux_cred_transfer(struct cred *new, const struct cred *old)
+ {
+-	const struct task_security_struct *old_tsec = old->security;
+-	struct task_security_struct *tsec = new->security;
++	const struct task_security_struct *old_tsec = selinux_cred(old);
++	struct task_security_struct *tsec = selinux_cred(new);
+ 
+ 	*tsec = *old_tsec;
+ }
+@@ -4041,7 +4041,7 @@ static void selinux_cred_getsecid(const struct cred *c, u32 *secid)
+  */
+ static int selinux_kernel_act_as(struct cred *new, u32 secid)
+ {
+-	struct task_security_struct *tsec = new->security;
++	struct task_security_struct *tsec = selinux_cred(new);
+ 	u32 sid = current_sid();
+ 	int ret;
+ 
+@@ -4066,7 +4066,7 @@ static int selinux_kernel_act_as(struct cred *new, u32 secid)
+ static int selinux_kernel_create_files_as(struct cred *new, struct inode *inode)
+ {
+ 	struct inode_security_struct *isec = inode_security(inode);
+-	struct task_security_struct *tsec = new->security;
++	struct task_security_struct *tsec = selinux_cred(new);
+ 	u32 sid = current_sid();
+ 	int ret;
+ 
+@@ -4278,7 +4278,7 @@ static int selinux_task_kill(struct task_struct *p, struct siginfo *info,
+ static void selinux_task_to_inode(struct task_struct *p,
+ 				  struct inode *inode)
+ {
+-	struct inode_security_struct *isec = inode->i_security;
++	struct inode_security_struct *isec = selinux_inode(inode);
+ 	u32 sid = task_sid(p);
+ 
+ 	spin_lock(&isec->lock);
+@@ -4615,7 +4615,7 @@ static int sock_has_perm(struct sock *sk, u32 perms)
+ static int selinux_socket_create(int family, int type,
+ 				 int protocol, int kern)
+ {
+-	const struct task_security_struct *tsec = current_security();
++	const struct task_security_struct *tsec = selinux_cred(current_cred());
+ 	u32 newsid;
+ 	u16 secclass;
+ 	int rc;
+@@ -4635,7 +4635,7 @@ static int selinux_socket_create(int family, int type,
+ static int selinux_socket_post_create(struct socket *sock, int family,
+ 				      int type, int protocol, int kern)
+ {
+-	const struct task_security_struct *tsec = current_security();
++	const struct task_security_struct *tsec = selinux_cred(current_cred());
+ 	struct inode_security_struct *isec = inode_security_novalidate(SOCK_INODE(sock));
+ 	struct sk_security_struct *sksec;
+ 	u16 sclass = socket_type_to_security_class(family, type, protocol);
+@@ -5519,7 +5519,7 @@ static int selinux_secmark_relabel_packet(u32 sid)
+ 	const struct task_security_struct *__tsec;
+ 	u32 tsid;
+ 
+-	__tsec = current_security();
++	__tsec = selinux_cred(current_cred());
+ 	tsid = __tsec->sid;
+ 
+ 	return avc_has_perm(&selinux_state,
+@@ -6476,7 +6476,7 @@ static int selinux_getprocattr(struct task_struct *p,
+ 	unsigned len;
+ 
+ 	rcu_read_lock();
+-	__tsec = __task_cred(p)->security;
++	__tsec = selinux_cred(__task_cred(p));
+ 
+ 	if (current != p) {
+ 		error = avc_has_perm(&selinux_state,
+@@ -6599,7 +6599,7 @@ static int selinux_setprocattr(const char *name, void *value, size_t size)
+ 	   operation.  See selinux_bprm_set_creds for the execve
+ 	   checks and may_create for the file creation checks. The
+ 	   operation will then fail if the context is not permitted. */
+-	tsec = new->security;
++	tsec = selinux_cred(new);
+ 	if (!strcmp(name, "exec")) {
+ 		tsec->exec_sid = sid;
+ 	} else if (!strcmp(name, "fscreate")) {
+@@ -6684,7 +6684,7 @@ static void selinux_release_secctx(char *secdata, u32 seclen)
+ 
+ static void selinux_inode_invalidate_secctx(struct inode *inode)
+ {
+-	struct inode_security_struct *isec = inode->i_security;
++	struct inode_security_struct *isec = selinux_inode(inode);
+ 
+ 	spin_lock(&isec->lock);
+ 	isec->initialized = LABEL_INVALID;
+@@ -6732,7 +6732,7 @@ static int selinux_key_alloc(struct key *k, const struct cred *cred,
+ 	if (!ksec)
+ 		return -ENOMEM;
+ 
+-	tsec = cred->security;
++	tsec = selinux_cred(cred);
+ 	if (tsec->keycreate_sid)
+ 		ksec->sid = tsec->keycreate_sid;
+ 	else
+diff --git a/security/selinux/include/objsec.h b/security/selinux/include/objsec.h
+index 8b0d064f9..88f30dac5 100755
+--- a/security/selinux/include/objsec.h
++++ b/security/selinux/include/objsec.h
+@@ -165,4 +165,15 @@ struct perf_event_security_struct {
+ 	u32 sid;  /* SID of perf_event obj creator */
+ };
+ 
++static inline struct inode_security_struct *selinux_inode(
++						const struct inode *inode)
++{
++	return inode->i_security;
++}
++
++static inline struct task_security_struct *selinux_cred(const struct cred *cred)
++{
++	return cred->security;
++}
++
+ #endif /* _SELINUX_OBJSEC_H_ */
+diff --git a/security/selinux/selinuxfs.c b/security/selinux/selinuxfs.c
+index f6bc78aba..f7686662b 100755
+--- a/security/selinux/selinuxfs.c
++++ b/security/selinux/selinuxfs.c
+@@ -1378,7 +1378,7 @@ static int sel_make_bools(struct selinux_fs_info *fsi)
+ 			goto out;
+ 		}
+ 
+-		isec = (struct inode_security_struct *)inode->i_security;
++		isec = selinux_inode(inode);
+ 		ret = security_genfs_sid(fsi->state, "selinuxfs", page,
+ 					 SECCLASS_FILE, &sid);
+ 		if (ret) {
+@@ -2011,7 +2011,7 @@ static int sel_fill_super(struct super_block *sb, void *data, int silent)
+ 	}
+ 
+ 	inode->i_ino = ++fsi->last_ino;
+-	isec = (struct inode_security_struct *)inode->i_security;
++	isec = selinux_inode(inode);
+ 	isec->sid = SECINITSID_DEVNULL;
+ 	isec->sclass = SECCLASS_CHR_FILE;
+ 	isec->initialized = LABEL_INITIALIZED;
+diff --git a/security/selinux/xfrm.c b/security/selinux/xfrm.c
+index 91dc3783e..8ffe7e105 100755
+--- a/security/selinux/xfrm.c
++++ b/security/selinux/xfrm.c
+@@ -79,7 +79,7 @@ static int selinux_xfrm_alloc_user(struct xfrm_sec_ctx **ctxp,
+ 				   gfp_t gfp)
+ {
+ 	int rc;
+-	const struct task_security_struct *tsec = current_security();
++	const struct task_security_struct *tsec = selinux_cred(current_cred());
+ 	struct xfrm_sec_ctx *ctx = NULL;
+ 	u32 str_len;
+ 
+@@ -138,7 +138,7 @@ static void selinux_xfrm_free(struct xfrm_sec_ctx *ctx)
+  */
+ static int selinux_xfrm_delete(struct xfrm_sec_ctx *ctx)
+ {
+-	const struct task_security_struct *tsec = current_security();
++	const struct task_security_struct *tsec = selinux_cred(current_cred());
+ 
+ 	if (!ctx)
+ 		return 0;

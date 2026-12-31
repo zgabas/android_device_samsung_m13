@@ -6,6 +6,7 @@
 
 # Display (6.6" 1080x2408 PLS LCD)
 ro.sf.lcd_density=450
+ro.surface_flinger.supports_background_blur=0
 
 # Camera (S5KJN1 50MP + GC5035 5MP UW + GC02M1 2MP Depth + GC08A3 8MP Front)
 vendor.camera.aux.packagelist=org.lineageos.aperture,com.android.camera

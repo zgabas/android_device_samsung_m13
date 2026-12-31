@@ -24,9 +24,14 @@ PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 PRODUCT_AAPT_PREBUILT_DPI := xxxhdpi xxhdpi xhdpi hdpi
 
-# Init (SM-M135M specific; fstab.exynos850 is provided by a21s-common)
+# Init, ZRAM, Power & Audio configs (SM-M135M specific; fstab.exynos850 is provided by a21s-common)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/init/init.m13.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.m13.rc
+    $(LOCAL_PATH)/configs/init/init.m13.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.m13.rc \
+    $(LOCAL_PATH)/configs/init/init.ramplus.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.ramplus.rc \
+    $(LOCAL_PATH)/configs/init/fstab.ramplus:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.ramplus \
+    $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
+    $(LOCAL_PATH)/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml \
+    $(LOCAL_PATH)/configs/audio/mixer_gains.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_gains.xml
 
 # Overlays (1080x2408 Infinity-V cutout, side FP, 5000mAh power profile)
 PRODUCT_PACKAGES += \
