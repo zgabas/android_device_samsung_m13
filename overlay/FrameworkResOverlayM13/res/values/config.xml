@@ -8,6 +8,8 @@
     <!-- Display Cutout (Infinity-V centered waterdrop notch @ 1080x2408 / 450dpi) -->
     <string name="config_mainBuiltInDisplayCutout">M 0,0 H -25.6 V 22.75555555555556 H 25.6 V 0 H 0 Z @dp</string>
     <dimen name="status_bar_height_portrait">4.069977mm</dimen>
+    <dimen name="status_bar_height_default">24dp</dimen>
+    <dimen name="status_bar_height_landscape">24dp</dimen>
     <dimen name="rounded_corner_radius">21dp</dimen>
     <dimen name="rounded_corner_radius_top">21dp</dimen>
     <dimen name="rounded_corner_radius_bottom">21dp</dimen>

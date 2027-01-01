@@ -16,3 +16,7 @@ ro.hardware.fingerprint=goodix
 
 # Hardware SKU (SM-M135M LATAM)
 ro.boot.product.hardware.sku=m13ub
+
+# Wi-Fi SoftAP dedicated interface (Samsung SCSC CONFIG_SCSC_AP_INTERFACE_NAME="swlan0")
+ro.vendor.wifi.sap.interface=swlan0
+wifi.concurrent.interface=swlan0

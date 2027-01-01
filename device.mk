@@ -31,12 +31,15 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/init/fstab.ramplus:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.ramplus \
     $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
     $(LOCAL_PATH)/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml \
-    $(LOCAL_PATH)/configs/audio/mixer_gains.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_gains.xml
+    $(LOCAL_PATH)/configs/audio/mixer_gains.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_gains.xml \
+    $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
 
 # Overlays (1080x2408 Infinity-V cutout, side FP, 5000mAh power profile)
 PRODUCT_PACKAGES += \
     FrameworkResOverlayM13 \
-    SystemUIOverlayM13
+    SystemUIOverlayM13 \
+    TetheringConfigOverlayM13 \
+    sensors.protos
 
 # Fingerprint (Goodix GW3X side-mounted sensor on power button)
 PRODUCT_COPY_FILES += \

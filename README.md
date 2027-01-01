@@ -10,7 +10,8 @@ Device tree de Custom ROM para o **Samsung Galaxy M13 (SM-M135M, `m13ub`)**, tes
 | **Câmeras (`0.5x`, `1x`, Frontal, Depth)** | ✅ Funcionando | `S5KJN1` 50MP→12.5MP, `GC5035` 5MP UW (`0.5x`), `GC02M1` 2MP Depth, `GC08A3` 8MP Front |
 | **Impressão Digital (Goodix `GW3X`)** | ✅ Funcionando | Cadastro 100% + desbloqueio via TA Binário E (`46494e474502`) + patch Metadata v3 |
 | **Dados Móveis 4G / RIL / Chamadas** | ✅ Funcionando | `clatd` IPv4 corrigido via backport `sys_close_range` |
-| **Wi-Fi / Bluetooth / Áudio** | ✅ Funcionando | SCSC `MX140`, ABOX + `AUD3004X` + `SMA1303` (`mixer_paths.xml` + `mixer_gains.xml`) |
+| **Wi-Fi / Hotspot / Bluetooth / Áudio** | ✅ Funcionando | SCSC `MX140` (`swlan0` SoftAP + `TetheringConfigOverlayM13`), ABOX + `AUD3004X` + `SMA1303` (microfone corrigido via `mixer_paths.xml` unificado) |
+| **Sensores (Proximidade / Acelerômetro / Bússola / Grip)** | ✅ Funcionando | Ear Hover Proximity (`sensors.protos.so` com `prox_lp_scan_mode,1` + `decon_register_notifier` no driver Himax `hx83112f`), `SHUB` + `SX9380` |
 | **Desempenho / ZRAM / UI** | ✅ Funcionando | ZRAM 2 GB LZ4 (`init.ramplus.rc`), `powerhint.json`, blur desativado (`supports_background_blur=0`) |
 | **Root (KernelSU-Next)** | ✅ Funcionando | `v3.4.0-legacy` (`aff55cb1`, UAPI 7) |
 
@@ -39,6 +40,7 @@ Patch completo sobre [`physwizz/m135m-T`](https://github.com/physwizz/m135m-T) (
 - Correção de kernel panic em `is_get_dual_cal_buf()` (`is-sec-define.c` / `is-device-module-base.c`) quando `rom_dual_cal_data2_start_addr == -1` virava `0xFFFFFFFF`.
 - Skip do carregamento bruto V801 EEPROM LSC para sensores traseiros `0, 2, 4` (`is-hw-3aa.c`) e remoção de panics intencionais de QA de câmera (`is-video.c`, `is-debug.c`, `is-groupmgr.c`, `is-device-ischain.c`).
 - Compatibilidade TEEGRIS (`drivers/misc/tzdev/core/cred.c`), SELinux Android 16, desativação de DEFEX/PROCA/FIVE e hooks manuais do **KernelSU-Next (`legacy`, commit `aff55cb1`)**.
+- Integração do `decon_register_notifier` no driver touch Himax (`hx83xxx_spi`) para acionar `early_suspend`/`late_suspend`/`early_resume`/`late_resume` no blank/unblank do display (habilita `HIMAX_STATE_PROX_LPM` + reguladores compartilhados para despertar a tela pela proximidade e elimina o `ESD - Reset` de 3s ao acordar).
 
 ### 2. Vendor Blobs (`patches/vendor/patch_vendor_blobs.py`)
 Script Python reproduzível para aplicar sobre o `/vendor` 64-bit (`a21s-common` + firmware/TEE do `SM-M135M` Binário E):
