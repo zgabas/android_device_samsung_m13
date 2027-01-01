@@ -17,6 +17,8 @@ on boot
     # Touch screen (FocalTech / Himax / Ilitek) double-tap-to-wake and sec_tsp nodes
     chown system radio /sys/class/sec/tsp/cmd
     chmod 0660 /sys/class/sec/tsp/cmd
+    chown system radio /sys/class/sec/tsp/prox_power_off
+    chmod 0660 /sys/class/sec/tsp/prox_power_off
 
     # Display backlight node (6.6" PLS LCD)
     chown system system /sys/class/backlight/panel/brightness

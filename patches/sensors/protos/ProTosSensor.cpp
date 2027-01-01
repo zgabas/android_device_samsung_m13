@@ -37,6 +37,7 @@ using ::android::hardware::sensors::V1_0::SensorType;
 constexpr const char* kTspCmdPath = "/sys/class/sec/tsp/cmd";
 constexpr const char* kTspInputEnabledPath = "/sys/class/sec/tsp/input/enabled";
 constexpr const char* kTspEnabledPath = "/sys/class/sec/tsp/enabled";
+constexpr const char* kTspProxPowerOffPath = "/sys/class/sec/tsp/prox_power_off";
 constexpr const char* kProxInputName = "sec_touchproximity";
 constexpr const char* kTouchInputName = "sec_touchscreen";
 constexpr const char* kSensorEventSymlinkDir = "/sys/class/sensor_event/symlink/";
@@ -473,6 +474,14 @@ void ProTosSensor::handleProxEvents() {
                     // and during ear-detect reports, while firmware already filters normal
                     // finger taps.
                     const float distance = (mPendingRaw == 0 || mPendingRaw == 5) ? 1.0f : 0.0f;
+                    {
+                        int pfd = open(kTspProxPowerOffPath, O_WRONLY | O_CLOEXEC);
+                        if (pfd >= 0) {
+                            const char* v = (distance == 0.0f) ? "1\n" : "0\n";
+                            (void)write(pfd, v, 2);
+                            close(pfd);
+                        }
+                    }
                     Event out = {};
                     out.timestamp = ::android::elapsedRealtimeNano();
                     out.sensorHandle = mSensorHandle;
